@@ -47,6 +47,7 @@
     ::-webkit-scrollbar-thumb { background: #D8D5CC; border-radius: 9999px; }
   </style>
 </head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <body class="min-h-screen antialiased">
   <div id="toast-container" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 max-w-xs w-full pointer-events-none px-3 sm:px-0"></div>
   <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
@@ -407,7 +408,7 @@
         </section>
       </main>
 
-      <!-- PORTAL KARYAWAN (JOBDESK & KPI DISEMBUNYIKAN SESUAI PRIVASI) -->
+      <!-- PORTAL KARYAWAN -->
       <main id="portal-karyawan-view" class="flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto space-y-6">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -661,6 +662,14 @@
     const STORAGE_KEY = 'nmc_fx_employee_mgmt_v6';
     const CEO_PASSWORD = '2026';
 
+    // === KONFIGURASI SUPABASE NMC FX ===
+    const SUPABASE_URL = 'https://xuiblstegftxkgwsyzp.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_ZtybffieBs4TDRYeP8yxQw_IknECWag';
+    const SUPABASE_ROW_ID = 'main';
+    const sbClient = (window.supabase && SUPABASE_URL.startsWith('http'))
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+      : null;
+
     let isCeoAuthenticated = false;
     let activePortal = 'karyawan';
     let verifikasiFilter = 'Pending';
@@ -781,33 +790,91 @@
       return { employees, kpiDefsByEmp, absen: [], tugas: [], evaluasi: [], bonus: [] };
     }
 
+    function normalizeAppData(parsed) {
+      const seed = getSeedData();
+      if (!parsed || !Array.isArray(parsed.employees) || !parsed.employees.length) return seed;
+      parsed.kpiDefsByEmp = parsed.kpiDefsByEmp || {};
+      parsed.employees.forEach(e => {
+        const base = Array.isArray(parsed.kpiDefsByEmp[e.id]) && parsed.kpiDefsByEmp[e.id].length
+          ? parsed.kpiDefsByEmp[e.id]
+          : (seed.kpiDefsByEmp[e.id] || cloneDefs(DEFAULT_KPI_DEFS));
+        parsed.kpiDefsByEmp[e.id] = normalizeDefs(base);
+      });
+      parsed.absen = parsed.absen || [];
+      parsed.tugas = parsed.tugas || [];
+      parsed.evaluasi = parsed.evaluasi || [];
+      parsed.bonus = parsed.bonus || [];
+      return parsed;
+    }
+
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.employees) && parsed.employees.length) {
-            const seed = getSeedData();
-            parsed.kpiDefsByEmp = parsed.kpiDefsByEmp || {};
-            parsed.employees.forEach(e => {
-              const base = Array.isArray(parsed.kpiDefsByEmp[e.id]) && parsed.kpiDefsByEmp[e.id].length
-                ? parsed.kpiDefsByEmp[e.id]
-                : (seed.kpiDefsByEmp[e.id] || cloneDefs(DEFAULT_KPI_DEFS));
-              parsed.kpiDefsByEmp[e.id] = normalizeDefs(base);
-            });
-            parsed.absen = parsed.absen || [];
-            parsed.tugas = parsed.tugas || [];
-            parsed.evaluasi = parsed.evaluasi || [];
-            parsed.bonus = parsed.bonus || [];
-            return parsed;
-          }
-        }
+        if (raw) return normalizeAppData(JSON.parse(raw));
       } catch (e) { console.error(e); }
       return getSeedData();
     }
 
     let appData = loadData();
-    function saveData() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) { showToast('Penyimpanan penuh.', 'error'); } }
+
+    async function syncToSupabase(payload) {
+      if (!sbClient) return;
+      try {
+        const { error } = await sbClient
+          .from('nmc_app_state')
+          .upsert(
+            { id: SUPABASE_ROW_ID, data: payload, updated_at: new Date().toISOString() },
+            { onConflict: 'id' }
+          );
+        if (error) {
+          console.error('Supabase save error:', error.message);
+          showToast('Gagal simpan ke cloud: ' + error.message, 'error');
+        }
+      } catch (e) {
+        console.error('Supabase save exception:', e);
+      }
+    }
+
+    async function syncFromSupabase() {
+      if (!sbClient) return;
+      try {
+        const { data, error } = await sbClient
+          .from('nmc_app_state')
+          .select('data')
+          .eq('id', SUPABASE_ROW_ID)
+          .maybeSingle();
+
+        if (error) {
+          console.error('Supabase load error:', error.message);
+          return;
+        }
+
+        if (!data || !data.data || Object.keys(data.data).length === 0) {
+          await syncToSupabase(appData);
+          return;
+        }
+
+        if (Array.isArray(data.data.employees) && data.data.employees.length) {
+          appData = normalizeAppData(data.data);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+          populateSelects();
+          renderKaryawanPortal();
+          if (isCeoAuthenticated) renderCeoPortal();
+        }
+      } catch (e) {
+        console.error('Supabase load exception:', e);
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        showToast('Penyimpanan lokal penuh.', 'error');
+      }
+      syncToSupabase(appData);
+    }
+
     function getEmployeeById(empId) { return appData.employees.find(e => e.id === empId) || appData.employees[0] || { id: '', name: '-', role: '-', label: '-', jobdesk: [] }; }
     function getEmpKpiDefs(empId) { if (!appData.kpiDefsByEmp[empId]) appData.kpiDefsByEmp[empId] = cloneDefs(DEFAULT_KPI_DEFS); return appData.kpiDefsByEmp[empId]; }
 
@@ -1222,6 +1289,7 @@
       document.getElementById('tugas-date').value = today; document.getElementById('ceo-daily-date').value = today; document.getElementById('ceo-absen-filter-date').value = today;
       document.getElementById('bonus-month').value = curMonth;
       populateSelects(); updateCeoAuthUI(); renderKaryawanPortal(); updateClock(); setInterval(updateClock, 1000);
+      syncFromSupabase();
       bindFileInput('ceo-daily-file', 'ceo-daily-file-label', v => { ceoUploadedFile = v; }); bindFileInput('tugas-file', 'tugas-file-label', v => { karyawanUploadedFile = v; });
       document.getElementById('absen-photo-input').addEventListener('change', e => { const file = e.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { const img = new Image(); img.onload = () => { showAbsenPhotoPreview(compressImageToDataUrl(img, 640, 0.72, false)); }; img.src = reader.result; }; reader.readAsDataURL(file); });
       document.getElementById('karyawan-active-select').addEventListener('change', e => { renderDynamicKpiInputs('tugas-kpi-inputs', e.target.value, 'tkpi'); renderKaryawanPortal(); });
