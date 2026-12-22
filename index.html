@@ -127,12 +127,13 @@
           <div id="ceo-session-bar" class="hidden items-center gap-1.5">
             <button onclick="lockCeo()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-red-50 text-red-600 hover:bg-red-100 border border-red-200 transition"><i class="fa-solid fa-lock text-[10px]"></i><span class="hidden sm:inline">Kunci CEO</span></button>
           </div>
+          <button id="btn-logout-karyawan" onclick="logoutKaryawan()" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-canvas hover:bg-[#EFEDE6] text-ink border border-line transition"><i class="fa-solid fa-right-from-bracket text-[10px]"></i><span class="hidden sm:inline">Keluar</span></button>
           <button id="btn-reset-data" title="Reset Data ke Default" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-canvas hover:bg-[#EFEDE6] text-ink border border-line transition"><i class="fa-solid fa-rotate-right text-[10px]"></i><span class="hidden sm:inline">Reset</span></button>
           <div class="flex items-center gap-2 pl-2 border-l border-line">
-            <div id="topbar-avatar" class="w-8 h-8 rounded-full bg-plum text-limeaccent font-bold text-xs flex items-center justify-center shrink-0">A</div>
+            <div id="topbar-avatar" class="w-8 h-8 rounded-full bg-plum text-limeaccent font-bold text-xs flex items-center justify-center shrink-0">?</div>
             <div class="hidden sm:block leading-tight">
-              <div id="topbar-user-name" class="text-xs font-bold text-ink">Adi</div>
-              <div id="topbar-user-role" class="text-[10px] text-[#7B7685]">Co-Founder &amp; Operational Manager</div>
+              <div id="topbar-user-name" class="text-xs font-bold text-ink">Belum Login</div>
+              <div id="topbar-user-role" class="text-[10px] text-[#7B7685]">Portal Karyawan</div>
             </div>
           </div>
         </div>
@@ -308,7 +309,6 @@
           </div>
         </section>
 
-        <!-- BONUS TAB (TERPISAH DARI HITUNGAN KPI) -->
         <section id="ctab-bonus" class="c-tab-content hidden space-y-6">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -323,31 +323,13 @@
             <div class="lg:col-span-2 card p-5 sm:p-6 space-y-4">
               <h3 class="text-base font-bold text-ink">Input / ACC Bonus Bulanan</h3>
               <form id="form-ceo-bonus" class="space-y-3.5">
-                <div>
-                  <label for="bonus-emp" class="block text-xs text-[#5C5666] font-semibold mb-1">Karyawan</label>
-                  <select id="bonus-emp" class="input-light w-full px-3.5 py-2.5 text-sm"></select>
-                </div>
+                <div><label for="bonus-emp" class="block text-xs text-[#5C5666] font-semibold mb-1">Karyawan</label><select id="bonus-emp" class="input-light w-full px-3.5 py-2.5 text-sm"></select></div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label for="bonus-month" class="block text-xs text-[#5C5666] font-semibold mb-1">Bulan</label>
-                    <input type="month" id="bonus-month" required class="input-light w-full px-3.5 py-2.5 text-sm" />
-                  </div>
-                  <div>
-                    <label for="bonus-acc" class="block text-xs text-[#5C5666] font-semibold mb-1">Status ACC CEO</label>
-                    <select id="bonus-acc" class="input-light w-full px-3.5 py-2.5 text-sm">
-                      <option value="ACC">ACC (Disetujui)</option>
-                      <option value="Menunggu">Menunggu</option>
-                    </select>
-                  </div>
+                  <div><label for="bonus-month" class="block text-xs text-[#5C5666] font-semibold mb-1">Bulan</label><input type="month" id="bonus-month" required class="input-light w-full px-3.5 py-2.5 text-sm" /></div>
+                  <div><label for="bonus-acc" class="block text-xs text-[#5C5666] font-semibold mb-1">Status ACC CEO</label><select id="bonus-acc" class="input-light w-full px-3.5 py-2.5 text-sm"><option value="ACC">ACC (Disetujui)</option><option value="Menunggu">Menunggu</option></select></div>
                 </div>
-                <div>
-                  <label for="bonus-target-note" class="block text-xs text-[#5C5666] font-semibold mb-1">Catatan target mereka</label>
-                  <textarea id="bonus-target-note" rows="3" required placeholder="Contoh: Capai target FTD & Win News bulanan..." class="input-light w-full px-3.5 py-2.5 text-sm resize-none"></textarea>
-                </div>
-                <div>
-                  <label for="bonus-amount" class="block text-xs text-[#5C5666] font-semibold mb-1">Total Bonus (IDR)</label>
-                  <input type="number" min="0" step="50000" id="bonus-amount" required placeholder="1500000" class="input-light w-full px-3.5 py-2.5 text-sm font-bold text-plum" />
-                </div>
+                <div><label for="bonus-target-note" class="block text-xs text-[#5C5666] font-semibold mb-1">Catatan target mereka</label><textarea id="bonus-target-note" rows="3" required placeholder="Contoh: Capai target FTD & Win News bulanan..." class="input-light w-full px-3.5 py-2.5 text-sm resize-none"></textarea></div>
+                <div><label for="bonus-amount" class="block text-xs text-[#5C5666] font-semibold mb-1">Total Bonus (IDR)</label><input type="number" min="0" step="50000" id="bonus-amount" required placeholder="1500000" class="input-light w-full px-3.5 py-2.5 text-sm font-bold text-plum" /></div>
                 <button type="submit" class="btn-lime w-full py-3 text-sm"><i class="fa-solid fa-check-double mr-1.5"></i> Simpan Rekapan Bonus</button>
               </form>
             </div>
@@ -361,14 +343,8 @@
                 </div>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div class="p-3.5 rounded-xl bg-canvas border border-line">
-                  <div class="text-[11px] text-[#6E6977] font-semibold">Total Bonus ACC</div>
-                  <div id="bonus-total-acc" class="text-xl font-extrabold text-emerald-700 mt-0.5 tabular-nums">Rp 0</div>
-                </div>
-                <div class="p-3.5 rounded-xl bg-canvas border border-line">
-                  <div class="text-[11px] text-[#6E6977] font-semibold">Jumlah Record</div>
-                  <div id="bonus-total-count" class="text-xl font-extrabold text-ink mt-0.5 tabular-nums">0</div>
-                </div>
+                <div class="p-3.5 rounded-xl bg-canvas border border-line"><div class="text-[11px] text-[#6E6977] font-semibold">Total Bonus ACC</div><div id="bonus-total-acc" class="text-xl font-extrabold text-emerald-700 mt-0.5 tabular-nums">Rp 0</div></div>
+                <div class="p-3.5 rounded-xl bg-canvas border border-line"><div class="text-[11px] text-[#6E6977] font-semibold">Jumlah Record</div><div id="bonus-total-count" class="text-xl font-extrabold text-ink mt-0.5 tabular-nums">0</div></div>
               </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse min-w-[640px]">
@@ -413,107 +389,138 @@
 
       <!-- PORTAL KARYAWAN -->
       <main id="portal-karyawan-view" class="flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto space-y-6">
-        <div class="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8A8592]">Ruang Kerja / Personal</div>
-            <h2 id="k-greeting" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink mt-1">Selamat datang, Adi!</h2>
-            <p class="text-xs sm:text-sm text-[#6E6977] mt-1">Jadwal kerja 13:00–22:00 WIB · <span id="k-live-date">Selasa, 22 Desember 2026</span></p>
-          </div>
-          <select id="karyawan-active-select" class="input-light px-3.5 py-2 text-sm font-semibold min-w-[230px]"></select>
-        </div>
-
-        <section id="ktab-dashboard" class="k-tab-content space-y-6">
-          <div class="hero-banner p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-            <div class="space-y-2">
-              <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-limeaccent">SHIFT HARI INI · 13:00–22:00 WIB</div>
-              <div id="k-hero-status" class="text-2xl sm:text-4xl font-extrabold tracking-tight tabular-nums">Belum absen</div>
-              <p id="k-hero-sub" class="text-xs sm:text-sm text-[#C7C0D1]">Silakan catat jam masuk beserta foto selfie Anda.</p>
-              <div class="flex flex-wrap gap-2 pt-2">
-                <button onclick="switchKaryawanTab('absensi')" class="btn-lime px-4 py-2 text-xs sm:text-sm">Buka Absensi</button>
-                <button onclick="switchKaryawanTab('daily')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-plum-card hover:bg-plum-soft text-white border border-white/15 transition">Isi Daily Report</button>
+        <!-- LAYAR LOGIN PIN KARYAWAN -->
+        <section id="k-login-gate" class="flex items-center justify-center py-8 sm:py-16">
+          <div class="card max-w-md w-full p-6 sm:p-8 space-y-5 shadow-lg">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-plum text-limeaccent flex items-center justify-center shrink-0"><i class="fa-solid fa-user-lock text-xl"></i></div>
+              <div>
+                <h2 class="text-xl font-extrabold text-ink">Login Karyawan</h2>
+                <p class="text-xs text-[#6E6977]">Pilih nama &amp; masukkan PIN Anda untuk akses data pribadi.</p>
               </div>
             </div>
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-4 border-white/15 flex items-center justify-center text-limeaccent shrink-0"><i class="fa-regular fa-clock text-2xl sm:text-3xl"></i></div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-            <div class="card p-4 space-y-1.5"><span class="text-xs font-medium text-[#6E6977]">Laporan Disetujui</span><div id="k-stat-approved" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 tabular-nums">0</div><span class="text-[11px] text-[#8A8592]">Terverifikasi CEO</span></div>
-            <div class="card p-4 space-y-1.5"><span class="text-xs font-medium text-[#6E6977]">Menunggu Verifikasi</span><div id="k-stat-pending" class="text-2xl sm:text-3xl font-extrabold text-amber-600 tabular-nums">0</div><span class="text-[11px] text-[#8A8592]">Dalam antrean</span></div>
-            <div class="card p-4 space-y-1.5"><span class="text-xs font-medium text-[#6E6977]">Status Hari Ini</span><div id="k-stat-absen" class="text-base sm:text-lg font-extrabold text-ink pt-1.5 truncate">Belum absen</div><span class="text-[11px] text-[#8A8592]">Absensi shift</span></div>
-          </div>
-        </section>
-
-        <section id="ktab-absensi" class="k-tab-content hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div class="card p-5 sm:p-6 space-y-4">
-            <div><h3 class="text-base font-bold text-ink">Absensi Hari Ini</h3><p class="text-xs text-[#6E6977]">Jadwal kerja: 13:00–22:00 WIB</p></div>
-            <form id="form-absen" class="space-y-3.5">
-              <div><label for="absen-status" class="block text-xs text-[#5C5666] font-semibold mb-1">Status Kehadiran</label><select id="absen-status" class="input-light w-full px-3.5 py-2.5 text-sm"><option value="Hadir">Hadir</option><option value="Terlambat">Terlambat</option><option value="Izin">Izin</option><option value="Sakit">Sakit</option></select></div>
-              <div><label for="absen-note" class="block text-xs text-[#5C5666] font-semibold mb-1">Catatan (opsional)</label><input type="text" id="absen-note" placeholder="Contoh: WFO, Shift siang..." class="input-light w-full px-3.5 py-2.5 text-sm" /></div>
-              <div class="bg-canvas border border-line rounded-xl p-3 space-y-2.5">
-                <div class="flex items-center justify-between gap-2"><span class="text-xs text-ink font-semibold flex items-center gap-1.5"><i class="fa-solid fa-camera text-plum"></i><span>Foto Selfie <span class="text-red-500">*</span></span></span><span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-200">Wajib</span></div>
-                <div id="absen-camera-box" class="hidden space-y-2">
-                  <div class="relative rounded-xl overflow-hidden bg-black aspect-[4/3]"><video id="absen-video" autoplay playsinline muted class="w-full h-full object-cover scale-x-[-1]"></video></div>
-                  <div class="grid grid-cols-2 gap-2"><button type="button" onclick="captureAbsenPhoto()" class="btn-lime py-2 text-xs">Ambil Foto</button><button type="button" onclick="stopAbsenCamera()" class="py-2 rounded-xl text-xs font-semibold bg-white border border-line text-ink">Tutup</button></div>
-                </div>
-                <div id="absen-photo-preview-box" class="hidden space-y-2">
-                  <div class="relative rounded-xl overflow-hidden bg-black border border-emerald-400 aspect-[4/3]"><img id="absen-photo-preview" alt="Preview selfie" class="w-full h-full object-cover" /><span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-white">Siap</span></div>
-                  <button type="button" onclick="resetAbsenPhoto()" class="w-full py-1.5 rounded-xl text-xs font-semibold bg-white border border-line text-ink">Foto Ulang</button>
-                </div>
-                <div id="absen-photo-controls" class="grid grid-cols-2 gap-2">
-                  <button type="button" onclick="startAbsenCamera()" class="btn-dark py-2.5 px-2 text-xs flex items-center justify-center gap-1.5"><i class="fa-solid fa-video"></i><span>Kamera</span></button>
-                  <label for="absen-photo-input" class="py-2.5 px-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#F3F1EC] text-ink border border-line transition flex items-center justify-center gap-1.5 cursor-pointer"><i class="fa-solid fa-upload"></i><span>Upload</span><input type="file" id="absen-photo-input" accept="image/*" capture="user" class="hidden" /></label>
-                </div>
-                <p id="absen-photo-error" class="hidden text-[11px] text-red-600 font-semibold">Wajib mengambil foto selfie sebelum Check-in!</p>
-                <canvas id="absen-canvas" class="hidden"></canvas>
-              </div>
-              <div class="bg-canvas border border-line rounded-xl p-3 space-y-1.5">
-                <div class="flex items-center justify-between"><span class="text-xs font-semibold text-ink"><i class="fa-solid fa-location-dot text-plum mr-1"></i> Lokasi GPS</span><button type="button" onclick="captureGpsLocation()" class="text-[11px] font-bold text-plum hover:underline">Ambil Lokasi</button></div>
-                <div id="absen-gps-text" class="text-[11px] text-[#7B7685]">Belum diambil (opsional)</div>
-              </div>
-              <div class="grid grid-cols-2 gap-2.5 pt-1"><button type="submit" class="btn-lime py-2.5 text-sm">Check-in</button><button type="button" onclick="handleCheckOut()" class="btn-dark py-2.5 text-sm">Check-out</button></div>
-            </form>
-          </div>
-          <div class="lg:col-span-2 card p-5 sm:p-6 space-y-3"><h3 class="text-base font-bold text-ink">Riwayat Absensi Saya</h3><div id="k-absen-list" class="space-y-2.5"></div></div>
-        </section>
-
-        <section id="ktab-daily" class="k-tab-content hidden grid grid-cols-1 lg:grid-cols-5 gap-5">
-          <div class="lg:col-span-2 card p-5 sm:p-6 space-y-4">
-            <div><div class="text-[10px] uppercase tracking-[0.14em] text-[#8A8592] font-bold">Form Laporan Kerja</div><h3 class="text-lg font-bold text-ink mt-0.5">Laporan Harian</h3></div>
-            <form id="form-tugas" class="space-y-3.5">
-              <div><label for="tugas-date" class="block text-xs text-[#5C5666] font-semibold mb-1">Tanggal</label><input type="date" id="tugas-date" required class="input-light w-full px-3 py-2 text-sm" /></div>
+            <form id="form-k-login" class="space-y-4">
               <div>
-                <div class="text-[11px] font-semibold text-[#5C5666] mb-1.5">Input Realisasi (Angka, Ceklis &amp; Catatan)</div>
-                <div id="tugas-kpi-inputs" class="grid grid-cols-2 gap-2.5"></div>
+                <label for="k-login-emp" class="block text-xs font-semibold text-[#5C5666] mb-1.5">Nama Karyawan</label>
+                <select id="k-login-emp" class="input-light w-full px-3.5 py-2.5 text-sm font-semibold"></select>
               </div>
-              <div><label for="tugas-desc" class="block text-xs text-[#5C5666] font-semibold mb-1">Pekerjaan yang dilakukan</label><textarea id="tugas-desc" rows="2" required placeholder="Ringkasan pekerjaan harian..." class="input-light w-full px-3 py-2 text-sm resize-none"></textarea></div>
-              <div class="bg-canvas border border-line rounded-xl p-3 space-y-2">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-plum">Laporan Tambahan</div>
-                <div><label for="tugas-kendala" class="block text-xs text-[#5C5666] font-semibold mb-0.5">Kendala</label><textarea id="tugas-kendala" rows="2" placeholder="Kendala hari ini..." class="input-light w-full px-2.5 py-1.5 text-xs resize-none"></textarea></div>
-                <div><label for="tugas-hasil" class="block text-xs text-[#5C5666] font-semibold mb-0.5">Hasil pekerjaan</label><textarea id="tugas-hasil" rows="2" placeholder="Hasil pekerjaan..." class="input-light w-full px-2.5 py-1.5 text-xs resize-none"></textarea></div>
-                <div><label for="tugas-evaluasi" class="block text-xs text-[#5C5666] font-semibold mb-0.5">Evaluasi / Catatan</label><textarea id="tugas-evaluasi" rows="2" placeholder="Catatan tambahan..." class="input-light w-full px-2.5 py-1.5 text-xs resize-none"></textarea></div>
+              <div>
+                <label for="k-login-pin" class="block text-xs font-semibold text-[#5C5666] mb-1.5">PIN Karyawan</label>
+                <input type="password" inputmode="numeric" id="k-login-pin" required placeholder="Masukkan PIN Anda..." class="input-light w-full px-3.5 py-2.5 text-sm tracking-[0.2em] font-bold" />
+                <p id="k-login-error" class="hidden text-xs text-red-600 font-semibold mt-1.5">PIN salah! Silakan cek kembali atau hubungi CEO.</p>
               </div>
-              <div class="space-y-2">
-                <label for="tugas-file" class="block border border-dashed border-[#D3D0C7] hover:border-plum rounded-2xl p-4 text-center cursor-pointer bg-canvas transition">
-                  <i class="fa-solid fa-cloud-arrow-up text-plum text-xl mb-1"></i>
-                  <div class="text-xs sm:text-sm font-bold text-ink">Upload bukti pekerjaan</div>
-                  <div id="tugas-file-label" class="text-[11px] text-[#7B7685] mt-0.5">Foto, video atau tautan</div>
-                  <input type="file" id="tugas-file" accept="image/*,video/*" class="hidden" />
-                </label>
-                <input type="url" id="tugas-link" placeholder="Opsional: tautan bukti (Drive / IG / TikTok)..." class="input-light w-full px-3 py-2 text-xs" />
-              </div>
-              <button type="submit" class="btn-lime w-full py-2.5 text-sm"><i class="fa-solid fa-paper-plane mr-1"></i> Kirim Laporan</button>
+              <button type="submit" class="btn-lime w-full py-3 text-sm"><i class="fa-solid fa-right-to-bracket mr-1.5"></i> Masuk Portal Karyawan</button>
             </form>
-          </div>
-          <div class="lg:col-span-3 card p-5 sm:p-6 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-base font-bold text-ink">Riwayat Daily Report Saya</h3><span class="text-[11px] text-[#7B7685]">Status verifikasi diperbarui oleh CEO</span></div>
-            <div id="k-tugas-list" class="space-y-3"></div>
           </div>
         </section>
 
-        <section id="ktab-evaluasi" class="k-tab-content hidden space-y-4">
-          <div><div class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8A8592]">Ruang Kerja / Personal</div><h2 class="text-2xl font-extrabold tracking-tight text-ink mt-1">Evaluasi Mingguan Saya</h2></div>
-          <div id="k-eval-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-        </section>
+        <!-- KONTEN PRIBADI KARYAWAN (TERKUNCI KE AKUN LOGIN) -->
+        <div id="k-workspace" class="hidden space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8A8592]">Ruang Kerja / Personal</div>
+              <h2 id="k-greeting" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink mt-1">Selamat datang!</h2>
+              <p class="text-xs sm:text-sm text-[#6E6977] mt-1">Jadwal kerja 13:00–22:00 WIB · <span id="k-live-date">Selasa, 22 Desember 2026</span></p>
+            </div>
+            <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-line text-xs font-bold text-ink">
+              <i class="fa-solid fa-shield-halved text-emerald-600"></i>
+              <span id="k-locked-label">Akun Terkunci</span>
+            </div>
+          </div>
+
+          <section id="ktab-dashboard" class="k-tab-content space-y-6">
+            <div class="hero-banner p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div class="space-y-2">
+                <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-limeaccent">SHIFT HARI INI · 13:00–22:00 WIB</div>
+                <div id="k-hero-status" class="text-2xl sm:text-4xl font-extrabold tracking-tight tabular-nums">Belum absen</div>
+                <p id="k-hero-sub" class="text-xs sm:text-sm text-[#C7C0D1]">Silakan catat jam masuk beserta foto selfie Anda.</p>
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <button onclick="switchKaryawanTab('absensi')" class="btn-lime px-4 py-2 text-xs sm:text-sm">Buka Absensi</button>
+                  <button onclick="switchKaryawanTab('daily')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-plum-card hover:bg-plum-soft text-white border border-white/15 transition">Isi Daily Report</button>
+                </div>
+              </div>
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-4 border-white/15 flex items-center justify-center text-limeaccent shrink-0"><i class="fa-regular fa-clock text-2xl sm:text-3xl"></i></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+              <div class="card p-4 space-y-1.5"><span class="text-xs font-medium text-[#6E6977]">Laporan Disetujui</span><div id="k-stat-approved" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 tabular-nums">0</div><span class="text-[11px] text-[#8A8592]">Terverifikasi CEO</span></div>
+              <div class="card p-4 space-y-1.5"><span class="text-xs font-medium text-[#6E6977]">Menunggu Verifikasi</span><div id="k-stat-pending" class="text-2xl sm:text-3xl font-extrabold text-amber-600 tabular-nums">0</div><span class="text-[11px] text-[#8A8592]">Dalam antrean</span></div>
+              <div class="card p-4 space-y-1.5"><span class="text-xs font-medium text-[#6E6977]">Status Hari Ini</span><div id="k-stat-absen" class="text-base sm:text-lg font-extrabold text-ink pt-1.5 truncate">Belum absen</div><span class="text-[11px] text-[#8A8592]">Absensi shift</span></div>
+            </div>
+          </section>
+
+          <section id="ktab-absensi" class="k-tab-content hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="card p-5 sm:p-6 space-y-4">
+              <div><h3 class="text-base font-bold text-ink">Absensi Hari Ini</h3><p class="text-xs text-[#6E6977]">Jadwal kerja: 13:00–22:00 WIB</p></div>
+              <form id="form-absen" class="space-y-3.5">
+                <div><label for="absen-status" class="block text-xs text-[#5C5666] font-semibold mb-1">Status Kehadiran</label><select id="absen-status" class="input-light w-full px-3.5 py-2.5 text-sm"><option value="Hadir">Hadir</option><option value="Terlambat">Terlambat</option><option value="Izin">Izin</option><option value="Sakit">Sakit</option></select></div>
+                <div><label for="absen-note" class="block text-xs text-[#5C5666] font-semibold mb-1">Catatan (opsional)</label><input type="text" id="absen-note" placeholder="Contoh: WFO, Shift siang..." class="input-light w-full px-3.5 py-2.5 text-sm" /></div>
+                <div class="bg-canvas border border-line rounded-xl p-3 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2"><span class="text-xs text-ink font-semibold flex items-center gap-1.5"><i class="fa-solid fa-camera text-plum"></i><span>Foto Selfie <span class="text-red-500">*</span></span></span><span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-200">Wajib</span></div>
+                  <div id="absen-camera-box" class="hidden space-y-2">
+                    <div class="relative rounded-xl overflow-hidden bg-black aspect-[4/3]"><video id="absen-video" autoplay playsinline muted class="w-full h-full object-cover scale-x-[-1]"></video></div>
+                    <div class="grid grid-cols-2 gap-2"><button type="button" onclick="captureAbsenPhoto()" class="btn-lime py-2 text-xs">Ambil Foto</button><button type="button" onclick="stopAbsenCamera()" class="py-2 rounded-xl text-xs font-semibold bg-white border border-line text-ink">Tutup</button></div>
+                  </div>
+                  <div id="absen-photo-preview-box" class="hidden space-y-2">
+                    <div class="relative rounded-xl overflow-hidden bg-black border border-emerald-400 aspect-[4/3]"><img id="absen-photo-preview" alt="Preview selfie" class="w-full h-full object-cover" /><span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-white">Siap</span></div>
+                    <button type="button" onclick="resetAbsenPhoto()" class="w-full py-1.5 rounded-xl text-xs font-semibold bg-white border border-line text-ink">Foto Ulang</button>
+                  </div>
+                  <div id="absen-photo-controls" class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="startAbsenCamera()" class="btn-dark py-2.5 px-2 text-xs flex items-center justify-center gap-1.5"><i class="fa-solid fa-video"></i><span>Kamera</span></button>
+                    <label for="absen-photo-input" class="py-2.5 px-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#F3F1EC] text-ink border border-line transition flex items-center justify-center gap-1.5 cursor-pointer"><i class="fa-solid fa-upload"></i><span>Upload</span><input type="file" id="absen-photo-input" accept="image/*" capture="user" class="hidden" /></label>
+                  </div>
+                  <p id="absen-photo-error" class="hidden text-[11px] text-red-600 font-semibold">Wajib mengambil foto selfie sebelum Check-in!</p>
+                  <canvas id="absen-canvas" class="hidden"></canvas>
+                </div>
+                <div class="bg-canvas border border-line rounded-xl p-3 space-y-1.5">
+                  <div class="flex items-center justify-between"><span class="text-xs font-semibold text-ink"><i class="fa-solid fa-location-dot text-plum mr-1"></i> Lokasi GPS</span><button type="button" onclick="captureGpsLocation()" class="text-[11px] font-bold text-plum hover:underline">Ambil Lokasi</button></div>
+                  <div id="absen-gps-text" class="text-[11px] text-[#7B7685]">Belum diambil (opsional)</div>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 pt-1"><button type="submit" class="btn-lime py-2.5 text-sm">Check-in</button><button type="button" onclick="handleCheckOut()" class="btn-dark py-2.5 text-sm">Check-out</button></div>
+              </form>
+            </div>
+            <div class="lg:col-span-2 card p-5 sm:p-6 space-y-3"><h3 class="text-base font-bold text-ink">Riwayat Absensi Saya</h3><div id="k-absen-list" class="space-y-2.5"></div></div>
+          </section>
+
+          <section id="ktab-daily" class="k-tab-content hidden grid grid-cols-1 lg:grid-cols-5 gap-5">
+            <div class="lg:col-span-2 card p-5 sm:p-6 space-y-4">
+              <div><div class="text-[10px] uppercase tracking-[0.14em] text-[#8A8592] font-bold">Form Laporan Kerja</div><h3 class="text-lg font-bold text-ink mt-0.5">Laporan Harian</h3></div>
+              <form id="form-tugas" class="space-y-3.5">
+                <div><label for="tugas-date" class="block text-xs text-[#5C5666] font-semibold mb-1">Tanggal</label><input type="date" id="tugas-date" required class="input-light w-full px-3 py-2 text-sm" /></div>
+                <div>
+                  <div class="text-[11px] font-semibold text-[#5C5666] mb-1.5">Input Realisasi (Angka, Ceklis &amp; Catatan)</div>
+                  <div id="tugas-kpi-inputs" class="grid grid-cols-2 gap-2.5"></div>
+                </div>
+                <div><label for="tugas-desc" class="block text-xs text-[#5C5666] font-semibold mb-1">Pekerjaan yang dilakukan</label><textarea id="tugas-desc" rows="2" required placeholder="Ringkasan pekerjaan harian..." class="input-light w-full px-3 py-2 text-sm resize-none"></textarea></div>
+                <div class="bg-canvas border border-line rounded-xl p-3 space-y-2">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-plum">Laporan Tambahan</div>
+                  <div><label for="tugas-kendala" class="block text-xs text-[#5C5666] font-semibold mb-0.5">Kendala</label><textarea id="tugas-kendala" rows="2" placeholder="Kendala hari ini..." class="input-light w-full px-2.5 py-1.5 text-xs resize-none"></textarea></div>
+                  <div><label for="tugas-hasil" class="block text-xs text-[#5C5666] font-semibold mb-0.5">Hasil pekerjaan</label><textarea id="tugas-hasil" rows="2" placeholder="Hasil pekerjaan..." class="input-light w-full px-2.5 py-1.5 text-xs resize-none"></textarea></div>
+                  <div><label for="tugas-evaluasi" class="block text-xs text-[#5C5666] font-semibold mb-0.5">Evaluasi / Catatan</label><textarea id="tugas-evaluasi" rows="2" placeholder="Catatan tambahan..." class="input-light w-full px-2.5 py-1.5 text-xs resize-none"></textarea></div>
+                </div>
+                <div class="space-y-2">
+                  <label for="tugas-file" class="block border border-dashed border-[#D3D0C7] hover:border-plum rounded-2xl p-4 text-center cursor-pointer bg-canvas transition">
+                    <i class="fa-solid fa-cloud-arrow-up text-plum text-xl mb-1"></i>
+                    <div class="text-xs sm:text-sm font-bold text-ink">Upload bukti pekerjaan</div>
+                    <div id="tugas-file-label" class="text-[11px] text-[#7B7685] mt-0.5">Foto, video atau tautan</div>
+                    <input type="file" id="tugas-file" accept="image/*,video/*" class="hidden" />
+                  </label>
+                  <input type="url" id="tugas-link" placeholder="Opsional: tautan bukti (Drive / IG / TikTok)..." class="input-light w-full px-3 py-2 text-xs" />
+                </div>
+                <button type="submit" class="btn-lime w-full py-2.5 text-sm"><i class="fa-solid fa-paper-plane mr-1"></i> Kirim Laporan</button>
+              </form>
+            </div>
+            <div class="lg:col-span-3 card p-5 sm:p-6 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-base font-bold text-ink">Riwayat Daily Report Saya</h3><span class="text-[11px] text-[#7B7685]">Status verifikasi diperbarui oleh CEO</span></div>
+              <div id="k-tugas-list" class="space-y-3"></div>
+            </div>
+          </section>
+
+          <section id="ktab-evaluasi" class="k-tab-content hidden space-y-4">
+            <div><div class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8A8592]">Ruang Kerja / Personal</div><h2 class="text-2xl font-extrabold tracking-tight text-ink mt-1">Evaluasi Mingguan Saya</h2></div>
+            <div id="k-eval-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </section>
+        </div>
       </main>
 
       <footer class="text-center py-4 text-[10px] uppercase tracking-[0.16em] text-[#9A95A2] border-t border-line bg-white">NMC FX · Employee Management System</footer>
@@ -540,35 +547,14 @@
       <form id="form-custom-kpi" class="space-y-3.5">
         <input type="hidden" id="ckpi-scope" value="employee" />
         <input type="hidden" id="ckpi-edit-key" value="" />
-        <div>
-          <label for="ckpi-emp" class="block text-xs font-semibold text-[#5C5666] mb-1">Target Karyawan</label>
-          <select id="ckpi-emp" class="input-light w-full px-3 py-2 text-sm"></select>
-        </div>
-        <div>
-          <label for="ckpi-label" class="block text-xs font-semibold text-[#5C5666] mb-1">Nama Indikator KPI</label>
-          <input type="text" id="ckpi-label" required placeholder="Contoh: Leads masuk, Pengawasan Team..." class="input-light w-full px-3 py-2 text-sm" />
-        </div>
-        <div>
-          <label for="ckpi-type" class="block text-xs font-semibold text-[#5C5666] mb-1">Tipe Input</label>
-          <select id="ckpi-type" onchange="toggleCustomKpiTypeFields()" class="input-light w-full px-3 py-2 text-sm">
-            <option value="number">Angka (Target vs Realisasi)</option>
-            <option value="checkbox">Centang (✓ / ☐)</option>
-          </select>
-        </div>
+        <div><label for="ckpi-emp" class="block text-xs font-semibold text-[#5C5666] mb-1">Target Karyawan</label><select id="ckpi-emp" class="input-light w-full px-3 py-2 text-sm"></select></div>
+        <div><label for="ckpi-label" class="block text-xs font-semibold text-[#5C5666] mb-1">Nama Indikator KPI</label><input type="text" id="ckpi-label" required placeholder="Contoh: Leads masuk, Pengawasan Team..." class="input-light w-full px-3 py-2 text-sm" /></div>
+        <div><label for="ckpi-type" class="block text-xs font-semibold text-[#5C5666] mb-1">Tipe Input</label><select id="ckpi-type" onchange="toggleCustomKpiTypeFields()" class="input-light w-full px-3 py-2 text-sm"><option value="number">Angka (Target vs Realisasi)</option><option value="checkbox">Centang (✓ / ☐)</option></select></div>
         <div id="ckpi-number-fields" class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="ckpi-unit" class="block text-xs font-semibold text-[#5C5666] mb-1">Satuan</label>
-            <input type="text" id="ckpi-unit" value="kali" placeholder="leads, x, %, jam..." class="input-light w-full px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label for="ckpi-target" class="block text-xs font-semibold text-[#5C5666] mb-1">Target</label>
-            <input type="number" step="0.5" min="0" id="ckpi-target" value="10" class="input-light w-full px-3 py-2 text-sm" />
-          </div>
+          <div><label for="ckpi-unit" class="block text-xs font-semibold text-[#5C5666] mb-1">Satuan</label><input type="text" id="ckpi-unit" value="kali" placeholder="leads, x, %, jam..." class="input-light w-full px-3 py-2 text-sm" /></div>
+          <div><label for="ckpi-target" class="block text-xs font-semibold text-[#5C5666] mb-1">Target</label><input type="number" step="0.5" min="0" id="ckpi-target" value="10" class="input-light w-full px-3 py-2 text-sm" /></div>
         </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeCustomKpiModal()" class="px-4 py-2 rounded-xl text-sm text-[#5C5666]">Batal</button>
-          <button type="submit" class="btn-lime px-5 py-2 text-sm">Simpan KPI</button>
-        </div>
+        <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeCustomKpiModal()" class="px-4 py-2 rounded-xl text-sm text-[#5C5666]">Batal</button><button type="submit" class="btn-lime px-5 py-2 text-sm">Simpan KPI</button></div>
       </form>
     </div>
   </div>
@@ -592,6 +578,10 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label for="emp-form-name" class="block text-xs font-semibold text-[#5C5666] mb-1">Nama</label><input type="text" id="emp-form-name" required class="input-light w-full px-3 py-2 text-sm" /></div>
           <div><label for="emp-form-role" class="block text-xs font-semibold text-[#5C5666] mb-1">Jabatan</label><input type="text" id="emp-form-role" required class="input-light w-full px-3 py-2 text-sm" /></div>
+        </div>
+        <div>
+          <label for="emp-form-pin" class="block text-xs font-semibold text-[#5C5666] mb-1">PIN Login Karyawan</label>
+          <input type="text" inputmode="numeric" id="emp-form-pin" required placeholder="Contoh: 7777" class="input-light w-full px-3 py-2 text-sm font-bold tracking-widest" />
         </div>
         <div id="emp-template-row">
           <label for="emp-form-template" class="block text-xs font-semibold text-[#5C5666] mb-1">Template KPI Awal (Karyawan Baru)</label>
@@ -663,7 +653,7 @@
 
   <script>
     const STORAGE_KEY = 'nmc_fx_employee_mgmt_v6';
-    const CEO_PASSWORD = '1919';
+    const CEO_PASSWORD = '2026';
 
     // === KONFIGURASI SUPABASE NMC FX ===
     const SUPABASE_URL = 'https://xuiblstegfttxkgwsyzp.supabase.co';
@@ -674,6 +664,7 @@
       : null;
 
     let isCeoAuthenticated = false;
+    let activeEmployeeId = sessionStorage.getItem('nmc_active_emp_id') || '';
     let activePortal = 'karyawan';
     let verifikasiFilter = 'Pending';
     let pendingGpsText = '';
@@ -681,6 +672,15 @@
     let absenCameraStream = null;
     let ceoUploadedFile = null;
     let karyawanUploadedFile = null;
+
+    const DEFAULT_EMP_PINS = {
+      'emp-adi': '1111',
+      'emp-putra': '2222',
+      'emp-samuel': '3333',
+      'emp-risky': '4444',
+      'emp-zack': '5555',
+      'emp-mufti': '6666'
+    };
 
     const ADI_KPI_DEFS = [
       { key: 'monitoring_kantor', label: 'Monitoring operasional kantor', unit: 'centang', target: 1, type: 'checkbox' },
@@ -775,12 +775,12 @@
 
     function getSeedData() {
       const employees = [
-        { id: 'emp-adi', name: 'Adi', role: 'Co-Founder & Operational Manager', label: 'Adi – Co-Founder & Operational Manager', jobdesk: ['Monitoring operasional kantor & kinerja karyawan', 'Live streaming NMC FX & rekap Telegram/TikTok', 'Story IG & TikTok pribadi (3x) + promosi akun pribadi', 'Pemeriksaan Daily Report (100%) & verifikasi laporan', 'Laporan operasional (1x)'] },
-        { id: 'emp-putra', name: 'Putra', role: 'Admin NMC FX', label: 'Putra – Admin NMC FX', jobdesk: ['Leads masuk (10)', 'Follow up sesi 1 & 2 (15)', 'Registrasi (3) & FTD (1)', 'Promosi Telegram (3x) & Story WA (3x)', 'Komplain ditangani (100%)'] },
-        { id: 'emp-samuel', name: 'Samuel', role: 'Video Editor & Admin Clipper', label: 'Samuel – Video Editor & Admin Clipper', jobdesk: ['Editing video konten & clipper', 'Potong klip highlight live streaming', 'Siapkan aset visual Story IG'] },
-        { id: 'emp-risky', name: 'Risky', role: 'Analis Fundamental & Social Media Hiroki', label: 'Risky – Analis Fundamental & Social Media Hiroki', jobdesk: ['Analisis fundamental XAUUSD Win News (FOMC, NFP, CPI, PPI)', 'Info Win News (Win 4x / Loss)', 'Konten edukasi fundamental (1)', 'Posting sosmed (1x) & Story IG (3x)', 'Monitoring berita ekonomi harian'] },
-        { id: 'emp-zack', name: 'Zack', role: 'Analis Teknikal & Scalping', label: 'Zack – Analis Teknikal & Scalping', jobdesk: ['Mapping chart & setup scalping harian', 'Live Streaming sesi teknikal', 'Story IG update market'] },
-        { id: 'emp-mufti', name: 'Mufti', role: 'Graphic Designer & Social Media', label: 'Mufti – Graphic Designer & Social Media', jobdesk: ['Editing foto / desain konten (2 desain)', 'Mengelola Instagram & TikTok setiap hari', 'Content planning & jadwal posting (1x)', 'Story promosi IG (3) & video berita Claude AI (1)', 'Monitoring engagement & laporan kerja (1x)'] }
+        { id: 'emp-adi', pin: '1111', name: 'Adi', role: 'Co-Founder & Operational Manager', label: 'Adi – Co-Founder & Operational Manager', jobdesk: ['Monitoring operasional kantor & kinerja karyawan', 'Live streaming NMC FX & rekap Telegram/TikTok', 'Story IG & TikTok pribadi (3x) + promosi akun pribadi', 'Pemeriksaan Daily Report (100%) & verifikasi laporan', 'Laporan operasional (1x)'] },
+        { id: 'emp-putra', pin: '2222', name: 'Putra', role: 'Admin NMC FX', label: 'Putra – Admin NMC FX', jobdesk: ['Leads masuk (10)', 'Follow up sesi 1 & 2 (15)', 'Registrasi (3) & FTD (1)', 'Promosi Telegram (3x) & Story WA (3x)', 'Komplain ditangani (100%)'] },
+        { id: 'emp-samuel', pin: '3333', name: 'Samuel', role: 'Video Editor & Admin Clipper', label: 'Samuel – Video Editor & Admin Clipper', jobdesk: ['Editing video konten & clipper', 'Potong klip highlight live streaming', 'Siapkan aset visual Story IG'] },
+        { id: 'emp-risky', pin: '4444', name: 'Risky', role: 'Analis Fundamental & Social Media Hiroki', label: 'Risky – Analis Fundamental & Social Media Hiroki', jobdesk: ['Analisis fundamental XAUUSD Win News (FOMC, NFP, CPI, PPI)', 'Info Win News (Win 4x / Loss)', 'Konten edukasi fundamental (1)', 'Posting sosmed (1x) & Story IG (3x)', 'Monitoring berita ekonomi harian'] },
+        { id: 'emp-zack', pin: '5555', name: 'Zack', role: 'Analis Teknikal & Scalping', label: 'Zack – Analis Teknikal & Scalping', jobdesk: ['Mapping chart & setup scalping harian', 'Live Streaming sesi teknikal', 'Story IG update market'] },
+        { id: 'emp-mufti', pin: '6666', name: 'Mufti', role: 'Graphic Designer & Social Media', label: 'Mufti – Graphic Designer & Social Media', jobdesk: ['Editing foto / desain konten (2 desain)', 'Mengelola Instagram & TikTok setiap hari', 'Content planning & jadwal posting (1x)', 'Story promosi IG (3) & video berita Claude AI (1)', 'Monitoring engagement & laporan kerja (1x)'] }
       ];
       const kpiDefsByEmp = {
         'emp-adi': cloneDefs(ADI_KPI_DEFS),
@@ -796,6 +796,9 @@
     function normalizeAppData(parsed) {
       const seed = getSeedData();
       if (!parsed || !Array.isArray(parsed.employees) || !parsed.employees.length) return seed;
+      parsed.employees.forEach(e => {
+        if (!e.pin) e.pin = DEFAULT_EMP_PINS[e.id] || '1234';
+      });
       parsed.kpiDefsByEmp = parsed.kpiDefsByEmp || {};
       parsed.employees.forEach(e => {
         const base = Array.isArray(parsed.kpiDefsByEmp[e.id]) && parsed.kpiDefsByEmp[e.id].length
@@ -847,15 +850,8 @@
           .eq('id', SUPABASE_ROW_ID)
           .maybeSingle();
 
-        if (error) {
-          console.error('Supabase load error:', error.message);
-          return;
-        }
-
-        if (!data || !data.data || Object.keys(data.data).length === 0) {
-          await syncToSupabase(appData);
-          return;
-        }
+        if (error) { console.error('Supabase load error:', error.message); return; }
+        if (!data || !data.data || Object.keys(data.data).length === 0) { await syncToSupabase(appData); return; }
 
         if (Array.isArray(data.data.employees) && data.data.employees.length) {
           appData = normalizeAppData(data.data);
@@ -864,21 +860,16 @@
           renderKaryawanPortal();
           if (isCeoAuthenticated) renderCeoPortal();
         }
-      } catch (e) {
-        console.error('Supabase load exception:', e);
-      }
+      } catch (e) { console.error('Supabase load exception:', e); }
     }
 
     function saveData() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-      } catch (e) {
-        showToast('Penyimpanan lokal penuh.', 'error');
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); }
+      catch (e) { showToast('Penyimpanan lokal penuh.', 'error'); }
       syncToSupabase(appData);
     }
 
-    function getEmployeeById(empId) { return appData.employees.find(e => e.id === empId) || appData.employees[0] || { id: '', name: '-', role: '-', label: '-', jobdesk: [] }; }
+    function getEmployeeById(empId) { return appData.employees.find(e => e.id === empId) || appData.employees[0] || { id: '', pin: '', name: '-', role: '-', label: '-', jobdesk: [] }; }
     function getEmpKpiDefs(empId) { if (!appData.kpiDefsByEmp[empId]) appData.kpiDefsByEmp[empId] = cloneDefs(DEFAULT_KPI_DEFS); return appData.kpiDefsByEmp[empId]; }
 
     function showToast(msg, type = 'success') {
@@ -911,6 +902,16 @@
       return true;
     }
 
+    window.logoutKaryawan = function() {
+      stopAbsenCamera();
+      activeEmployeeId = '';
+      sessionStorage.removeItem('nmc_active_emp_id');
+      document.getElementById('k-login-pin').value = '';
+      document.getElementById('k-login-error').classList.add('hidden');
+      renderKaryawanPortal();
+      showToast('Anda telah keluar dari akun karyawan.', 'info');
+    };
+
     function calculateEmployeeKPI(empId) {
       const emp = getEmployeeById(empId), defs = getEmpKpiDefs(empId);
       const verifiedTasks = appData.tugas.filter(x => x.empId === empId && x.status === 'Disetujui');
@@ -939,7 +940,7 @@
     function getTodayAbsenMap(dateStr = getTodayISO()) { const map = {}; appData.absen.forEach(a => { if (a.date === dateStr) map[a.empId] = a; }); return map; }
 
     function renderDynamicKpiInputs(containerId, empId, prefix) {
-      const el = document.getElementById(containerId); if (!el) return;
+      const el = document.getElementById(containerId); if (!el || !empId) return;
       const defs = getEmpKpiDefs(empId);
       el.innerHTML = defs.map(d => d.type === 'checkbox'
         ? `<label for="${prefix}-chk-${escapeHtml(d.key)}" class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-line bg-canvas hover:border-plum cursor-pointer select-none"><span class="text-xs font-semibold text-ink truncate">${escapeHtml(d.label)}</span><input type="checkbox" id="${prefix}-chk-${escapeHtml(d.key)}" data-kpi-key="${escapeHtml(d.key)}" data-kpi-type="checkbox" class="w-4 h-4 accent-[#1E1629] rounded shrink-0" /></label>`
@@ -1002,7 +1003,7 @@
       } else {
         document.getElementById('custom-kpi-modal-title').textContent = scope === 'global' ? 'Tambah KPI untuk Semua Tim' : 'Tambah KPI Karyawan';
         document.getElementById('ckpi-label').value = ''; document.getElementById('ckpi-type').value = 'number';
-        document.getElementById('ckpi-unit').value = 'leads'; document.getElementById('ckpi-target').value = 10;
+        document.getElementById('ckpi-unit').value = 'kali'; document.getElementById('ckpi-target').value = 10;
       }
       toggleCustomKpiTypeFields();
       document.getElementById('custom-kpi-modal').classList.remove('hidden'); document.getElementById('custom-kpi-modal').classList.add('flex');
@@ -1014,7 +1015,7 @@
       const defs = getEmpKpiDefs(empId); if (defs.length <= 1) { showToast('Minimal 1 indikator KPI.', 'error'); return; }
       appData.kpiDefsByEmp[empId] = defs.filter(d => d.key !== key); saveData();
       renderDynamicKpiInputs('ceo-daily-kpi-inputs', document.getElementById('ceo-daily-emp').value, 'cdkpi');
-      renderDynamicKpiInputs('tugas-kpi-inputs', document.getElementById('karyawan-active-select').value, 'tkpi');
+      if (activeEmployeeId) renderDynamicKpiInputs('tugas-kpi-inputs', activeEmployeeId, 'tkpi');
       renderCeoKpi(); showToast('Indikator KPI dihapus.', 'info');
     };
 
@@ -1053,8 +1054,16 @@
       document.getElementById('topbar-portal-label').textContent = isCeo ? 'Panel admin' : 'Portal karyawan';
       document.getElementById('sidebar-role-title').textContent = isCeo ? 'Panel Admin / CEO' : 'Portal Karyawan';
       document.getElementById('sidebar-role-icon').className = isCeo ? 'fa-solid fa-shield-halved text-xs' : 'fa-solid fa-user text-xs';
-      if (isCeo) { stopAbsenCamera(); document.getElementById('topbar-avatar').textContent = 'C'; document.getElementById('topbar-user-name').textContent = 'Admin / CEO'; document.getElementById('topbar-user-role').textContent = 'Manajemen'; renderCeoPortal(); }
-      else renderKaryawanPortal();
+      if (isCeo) {
+        stopAbsenCamera();
+        document.getElementById('btn-logout-karyawan').classList.add('hidden');
+        document.getElementById('topbar-avatar').textContent = 'C';
+        document.getElementById('topbar-user-name').textContent = 'Admin / CEO';
+        document.getElementById('topbar-user-role').textContent = 'Manajemen';
+        renderCeoPortal();
+      } else {
+        renderKaryawanPortal();
+      }
       toggleMobileSidebar(false);
     };
 
@@ -1066,6 +1075,7 @@
     };
 
     window.switchKaryawanTab = function(tab) {
+      if (!activeEmployeeId) { showToast('Silakan login dengan PIN karyawan terlebih dahulu.', 'error'); return; }
       if (tab !== 'absensi') stopAbsenCamera();
       document.querySelectorAll('.k-tab-content').forEach(el => el.classList.add('hidden')); document.getElementById('ktab-' + tab).classList.remove('hidden');
       document.querySelectorAll('.k-tab-btn').forEach(btn => btn.classList.remove('nav-item-active')); document.getElementById('ktab-btn-' + tab).classList.add('nav-item-active');
@@ -1090,12 +1100,16 @@
     function populateSelects() {
       const n = appData.employees.map(e => `<option value="${escapeHtml(e.id)}">${escapeHtml(e.name)}</option>`).join('');
       const firstId = appData.employees[0]?.id || '';
-      fillSelect('karyawan-active-select', n, firstId); fillSelect('ceo-karyawan-select', n, firstId); fillSelect('ceo-daily-emp', n, firstId);
-      fillSelect('ceo-kpi-select', `<option value="ALL">Semua Team</option>` + n, firstId); fillSelect('eval-emp', n, firstId);
+      fillSelect('k-login-emp', n, firstId);
+      fillSelect('ceo-karyawan-select', n, firstId);
+      fillSelect('ceo-daily-emp', n, firstId);
+      fillSelect('ceo-kpi-select', `<option value="ALL">Semua Team</option>` + n, firstId);
+      fillSelect('eval-emp', n, firstId);
       fillSelect('bonus-emp', n, firstId);
-      fillSelect('ceo-absen-hist-emp', `<option value="ALL">Semua Karyawan</option>` + n, 'ALL'); fillSelect('ceo-verif-emp', `<option value="ALL">Semua Karyawan</option>` + n, 'ALL');
+      fillSelect('ceo-absen-hist-emp', `<option value="ALL">Semua Karyawan</option>` + n, 'ALL');
+      fillSelect('ceo-verif-emp', `<option value="ALL">Semua Karyawan</option>` + n, 'ALL');
       renderDynamicKpiInputs('ceo-daily-kpi-inputs', document.getElementById('ceo-daily-emp').value, 'cdkpi');
-      renderDynamicKpiInputs('tugas-kpi-inputs', document.getElementById('karyawan-active-select').value, 'tkpi');
+      if (activeEmployeeId) renderDynamicKpiInputs('tugas-kpi-inputs', activeEmployeeId, 'tkpi');
     }
 
     function renderCeoPortal() { updatePendingBadge(); renderCeoDashboard(); renderCeoAbsensi(); renderCeoKaryawan(); renderCeoDailyRecent(); renderCeoVerifikasi(); renderCeoKpi(); renderCeoBonus(); renderCeoRekap(); }
@@ -1131,8 +1145,8 @@
     function renderCeoKaryawan() {
       const emp = getEmployeeById(document.getElementById('ceo-karyawan-select').value), rep = calculateEmployeeKPI(emp.id);
       const jd = Array.isArray(emp.jobdesk) && emp.jobdesk.length ? emp.jobdesk : ['Menjalankan tugas sesuai arahan CEO'];
-      document.getElementById('ceo-karyawan-detail-card').innerHTML = `<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4"><div><h4 class="text-2xl font-extrabold text-ink">${escapeHtml(emp.name)}</h4><div class="text-sm font-semibold text-[#6E6977]">${escapeHtml(emp.role)}</div><div class="text-xs text-[#8A8592] pt-1">KPI Terverifikasi: <strong class="text-ink">${rep.hasData ? rep.avgPct + '%' : '--%'}</strong> (${rep.verifiedCount} laporan)</div></div><div class="flex flex-wrap gap-2"><button onclick="openEmployeeModal('${escapeHtml(emp.id)}')" class="btn-lime px-3.5 py-2 text-xs"><i class="fa-solid fa-user-pen mr-1"></i>Edit Profil</button><button onclick="openTargetModal('${escapeHtml(emp.id)}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-canvas border border-line"><i class="fa-solid fa-sliders mr-1"></i>Target KPI</button><button onclick="deleteEmployee('${escapeHtml(emp.id)}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-line text-[#8A8592] hover:text-red-600"><i class="fa-solid fa-trash-can"></i></button></div></div><div class="pt-2 space-y-2"><div class="text-xs font-bold uppercase tracking-wider text-[#8A8592]">Jobdesk</div><ul class="space-y-2">${jd.map(j => `<li class="flex items-start gap-2.5 text-sm text-[#4A4454]"><i class="fa-solid fa-check text-emerald-600 text-xs mt-1"></i><span>${escapeHtml(j)}</span></li>`).join('')}</ul></div>`;
-      document.getElementById('ceo-karyawan-grid').innerHTML = appData.employees.map(e => `<button onclick="document.getElementById('ceo-karyawan-select').value='${escapeHtml(e.id)}'; renderCeoKaryawan();" class="text-left card p-3.5 flex items-center gap-3 ${e.id === emp.id ? 'border-plum ring-1 ring-plum' : ''}"><div class="w-9 h-9 rounded-full bg-plum text-limeaccent font-bold text-xs flex items-center justify-center shrink-0">${escapeHtml(getInitial(e.name))}</div><div class="min-w-0"><div class="text-sm font-bold text-ink truncate">${escapeHtml(e.name)}</div><div class="text-[11px] text-[#6E6977] truncate">${escapeHtml(e.role)}</div></div></button>`).join('');
+      document.getElementById('ceo-karyawan-detail-card').innerHTML = `<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4"><div><h4 class="text-2xl font-extrabold text-ink">${escapeHtml(emp.name)}</h4><div class="text-sm font-semibold text-[#6E6977]">${escapeHtml(emp.role)}</div><div class="flex flex-wrap items-center gap-2 pt-2"><span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#F3F0F7] text-plum"><i class="fa-solid fa-key mr-1"></i>PIN Login: ${escapeHtml(emp.pin || '-')}</span><span class="text-xs text-[#8A8592]">KPI Terverifikasi: <strong class="text-ink">${rep.hasData ? rep.avgPct + '%' : '--%'}</strong> (${rep.verifiedCount} laporan)</span></div></div><div class="flex flex-wrap gap-2"><button onclick="openEmployeeModal('${escapeHtml(emp.id)}')" class="btn-lime px-3.5 py-2 text-xs"><i class="fa-solid fa-user-pen mr-1"></i>Edit Profil &amp; PIN</button><button onclick="openTargetModal('${escapeHtml(emp.id)}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-canvas border border-line"><i class="fa-solid fa-sliders mr-1"></i>Target KPI</button><button onclick="deleteEmployee('${escapeHtml(emp.id)}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-line text-[#8A8592] hover:text-red-600"><i class="fa-solid fa-trash-can"></i></button></div></div><div class="pt-2 space-y-2"><div class="text-xs font-bold uppercase tracking-wider text-[#8A8592]">Jobdesk</div><ul class="space-y-2">${jd.map(j => `<li class="flex items-start gap-2.5 text-sm text-[#4A4454]"><i class="fa-solid fa-check text-emerald-600 text-xs mt-1"></i><span>${escapeHtml(j)}</span></li>`).join('')}</ul></div>`;
+      document.getElementById('ceo-karyawan-grid').innerHTML = appData.employees.map(e => `<button onclick="document.getElementById('ceo-karyawan-select').value='${escapeHtml(e.id)}'; renderCeoKaryawan();" class="text-left card p-3.5 flex items-center justify-between gap-2 ${e.id === emp.id ? 'border-plum ring-1 ring-plum' : ''}"><div class="flex items-center gap-3 min-w-0"><div class="w-9 h-9 rounded-full bg-plum text-limeaccent font-bold text-xs flex items-center justify-center shrink-0">${escapeHtml(getInitial(e.name))}</div><div class="min-w-0"><div class="text-sm font-bold text-ink truncate">${escapeHtml(e.name)}</div><div class="text-[11px] text-[#6E6977] truncate">${escapeHtml(e.role)}</div></div></div><span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-canvas border border-line text-[#6E6977] shrink-0">${escapeHtml(e.pin || '-')}</span></button>`).join('');
     }
 
     function renderCeoDailyRecent() {
@@ -1212,17 +1226,49 @@
     }
 
     function renderKaryawanPortal() {
-      const empId = document.getElementById('karyawan-active-select').value, emp = getEmployeeById(empId), todayMap = getTodayAbsenMap(getTodayISO()), myToday = todayMap[empId], myTasks = appData.tugas.filter(t => t.empId === empId);
-      if (activePortal === 'karyawan') { document.getElementById('topbar-avatar').textContent = getInitial(emp.name); document.getElementById('topbar-user-name').textContent = emp.name; document.getElementById('topbar-user-role').textContent = emp.role; }
+      const loginGate = document.getElementById('k-login-gate');
+      const workspace = document.getElementById('k-workspace');
+      const logoutBtn = document.getElementById('btn-logout-karyawan');
+      const isValidEmp = activeEmployeeId && appData.employees.some(e => e.id === activeEmployeeId);
+
+      if (!isValidEmp) {
+        activeEmployeeId = '';
+        sessionStorage.removeItem('nmc_active_emp_id');
+        loginGate.classList.remove('hidden');
+        workspace.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+        if (activePortal === 'karyawan') {
+          document.getElementById('topbar-avatar').textContent = '?';
+          document.getElementById('topbar-user-name').textContent = 'Belum Login';
+          document.getElementById('topbar-user-role').textContent = 'Portal Karyawan';
+        }
+        return;
+      }
+
+      loginGate.classList.add('hidden');
+      workspace.classList.remove('hidden');
+      if (activePortal === 'karyawan') logoutBtn.classList.remove('hidden');
+
+      const empId = activeEmployeeId, emp = getEmployeeById(empId), todayMap = getTodayAbsenMap(getTodayISO()), myToday = todayMap[empId], myTasks = appData.tugas.filter(t => t.empId === empId);
+      if (activePortal === 'karyawan') {
+        document.getElementById('topbar-avatar').textContent = getInitial(emp.name);
+        document.getElementById('topbar-user-name').textContent = emp.name;
+        document.getElementById('topbar-user-role').textContent = emp.role;
+      }
       document.getElementById('k-greeting').textContent = `Selamat datang, ${emp.name}!`;
+      document.getElementById('k-locked-label').textContent = `${emp.name} · Privasi Aktif`;
       document.getElementById('k-hero-status').textContent = myToday ? `${myToday.checkIn || '-'} WIB` : 'Belum absen';
       document.getElementById('k-hero-sub').textContent = myToday ? `Status: ${myToday.status}${myToday.checkOut && myToday.checkOut !== '-' ? ' · Check-out ' + myToday.checkOut + ' WIB' : ''}` : 'Silakan catat jam masuk beserta foto selfie Anda.';
       document.getElementById('k-stat-approved').textContent = myTasks.filter(t => t.status === 'Disetujui').length;
-      document.getElementById('k-stat-pending').textContent = myTasks.filter(t => t.status === 'Pending').length; document.getElementById('k-stat-absen').textContent = myToday ? myToday.status : 'Belum absen';
+      document.getElementById('k-stat-pending').textContent = myTasks.filter(t => t.status === 'Pending').length;
+      document.getElementById('k-stat-absen').textContent = myToday ? myToday.status : 'Belum absen';
+
       const myAbsen = [...appData.absen].filter(a => a.empId === empId).sort((a, b) => b.date.localeCompare(a.date));
       document.getElementById('k-absen-list').innerHTML = myAbsen.length ? myAbsen.map(a => `<div class="p-3.5 rounded-xl bg-canvas border border-line flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0">${a.photo && isSafeImageDataUrl(a.photo) ? `<button type="button" onclick="openAbsenPhotoModal('${escapeHtml(a.id)}')" class="w-11 h-11 rounded-xl overflow-hidden border border-line shrink-0"><img src="${a.photo}" class="w-full h-full object-cover" /></button>` : `<div class="w-11 h-11 rounded-xl bg-white border border-line flex items-center justify-center shrink-0"><i class="fa-solid fa-camera text-xs"></i></div>`}<div class="min-w-0"><div class="text-sm font-bold text-ink">${escapeHtml(a.date)} <span class="text-xs font-normal text-[#6E6977] tabular-nums">· ${escapeHtml(a.checkIn || '-')} – ${escapeHtml(a.checkOut || '-')}</span></div><div class="text-xs text-[#6E6977] truncate">${escapeHtml(a.note || 'Tanpa catatan')}</div></div></div>${getStatusBadge(a.status)}</div>`).join('') : `<div class="text-sm text-[#8A8592] text-center py-8">Belum ada riwayat absensi.</div>`;
+
       const sortedTasks = [...myTasks].sort((a, b) => b.date.localeCompare(a.date));
       document.getElementById('k-tugas-list').innerHTML = sortedTasks.length ? sortedTasks.map(t => `<div class="p-4 rounded-xl bg-canvas border border-line space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-bold text-ink">${escapeHtml(t.date)}</span><div class="flex items-center gap-2">${getStatusBadge(t.status)}${t.status === 'Pending' || isCeoAuthenticated ? `<button onclick="deleteTugas('${escapeHtml(t.id)}')" class="text-[#8A8592] hover:text-red-600 p-1"><i class="fa-solid fa-trash-can text-xs"></i></button>` : ''}</div></div><p class="text-xs sm:text-sm text-[#4A4454]">${escapeHtml(t.desc)}</p><div class="flex flex-wrap gap-1.5">${renderMetricChips(t)}</div>${renderExtraReportBox(t)}${renderEvidenceButton(t) ? `<div class="flex flex-wrap gap-2">${renderEvidenceButton(t)}</div>` : ''}${t.status === 'Ditolak' && t.rejectReason ? `<div class="text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg p-2"><strong>Alasan ditolak:</strong> ${escapeHtml(t.rejectReason)}</div>` : ''}</div>`).join('') : `<div class="text-sm text-[#8A8592] text-center py-8">Belum ada laporan harian yang dikirim.</div>`;
+
       const myEval = [...appData.evaluasi].filter(e => e.empId === empId).reverse();
       document.getElementById('k-eval-list').innerHTML = myEval.length ? myEval.map(ev => `<div class="card p-5 space-y-3"><div class="flex items-center justify-between gap-2"><span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-canvas border border-line">${escapeHtml(ev.week)}</span><span class="px-3 py-1 rounded-xl text-sm font-extrabold bg-plum text-limeaccent">Skor ${escapeHtml(ev.score)}</span></div><p class="text-xs sm:text-sm bg-canvas border border-line rounded-xl p-3">${escapeHtml(ev.feedback)}</p><p class="text-xs sm:text-sm text-plum bg-[#F3F0F7] rounded-xl p-3"><strong>Rencana:</strong> ${escapeHtml(ev.plan)}</p></div>`).join('') : `<div class="card p-6 text-sm text-[#8A8592] md:col-span-2">Belum ada evaluasi mingguan.</div>`;
     }
@@ -1240,11 +1286,11 @@
     window.openEvidenceModal = function(id) { const t = appData.tugas.find(x => x.id === id); if (!t?.evidenceData) return; document.getElementById('evidence-modal-title').textContent = t.evidenceName || 'Bukti Pekerjaan'; document.getElementById('evidence-modal-body').innerHTML = `<img src="${t.evidenceData}" class="max-h-[68vh] w-auto object-contain" />`; document.getElementById('evidence-modal').classList.remove('hidden'); document.getElementById('evidence-modal').classList.add('flex'); };
     window.closeEvidenceModal = () => { document.getElementById('evidence-modal').classList.add('hidden'); document.getElementById('evidence-modal').classList.remove('flex'); };
 
-    window.handleCheckOut = function() { const empId = document.getElementById('karyawan-active-select').value, nowTime = new Date().toTimeString().slice(0, 5), existing = [...appData.absen].reverse().find(a => a.empId === empId && a.date === getTodayISO()); if (!existing) { showToast('Belum ada Check-in hari ini.', 'error'); return; } existing.checkOut = nowTime; saveData(); renderKaryawanPortal(); if (isCeoAuthenticated) renderCeoPortal(); showToast(`Check-out ${nowTime}`); };
+    window.handleCheckOut = function() { if (!activeEmployeeId) return; const nowTime = new Date().toTimeString().slice(0, 5), existing = [...appData.absen].reverse().find(a => a.empId === activeEmployeeId && a.date === getTodayISO()); if (!existing) { showToast('Belum ada Check-in hari ini.', 'error'); return; } existing.checkOut = nowTime; saveData(); renderKaryawanPortal(); if (isCeoAuthenticated) renderCeoPortal(); showToast(`Check-out ${nowTime}`); };
     window.approveTugas = function(id) { if (!requireCeoAuth('menyetujui laporan')) return; const t = appData.tugas.find(x => x.id === id); if (!t) return; t.status = 'Disetujui'; t.rejectReason = ''; saveData(); renderCeoPortal(); renderKaryawanPortal(); showToast('Laporan disetujui!'); };
     window.openRejectModal = function(id) { if (!requireCeoAuth('menolak laporan')) return; document.getElementById('reject-tugas-id').value = id; document.getElementById('reject-reason').value = ''; document.getElementById('reject-modal').classList.remove('hidden'); document.getElementById('reject-modal').classList.add('flex'); };
     window.closeRejectModal = () => { document.getElementById('reject-modal').classList.add('hidden'); document.getElementById('reject-modal').classList.remove('flex'); };
-    window.deleteTugas = function(id) { const t = appData.tugas.find(x => x.id === id); if (!t) return; if (t.status !== 'Pending' && !requireCeoAuth('menghapus laporan')) return; appData.tugas = appData.tugas.filter(x => x.id !== id); saveData(); renderKaryawanPortal(); if (isCeoAuthenticated) renderCeoPortal(); showToast('Laporan dihapus.', 'info'); };
+    window.deleteTugas = function(id) { const t = appData.tugas.find(x => x.id === id); if (!t) return; if ((t.status !== 'Pending' || t.empId !== activeEmployeeId) && !requireCeoAuth('menghapus laporan')) return; appData.tugas = appData.tugas.filter(x => x.id !== id); saveData(); renderKaryawanPortal(); if (isCeoAuthenticated) renderCeoPortal(); showToast('Laporan dihapus.', 'info'); };
     window.openEmployeeModal = function(empId) {
       if (!requireCeoAuth('mengelola karyawan')) return;
       const title = document.getElementById('employee-modal-title'), tplRow = document.getElementById('emp-template-row');
@@ -1252,15 +1298,18 @@
         const emp = getEmployeeById(empId);
         title.textContent = `Edit Karyawan: ${emp.name}`; tplRow.classList.add('hidden');
         document.getElementById('emp-form-id').value = empId; document.getElementById('emp-form-name').value = emp.name;
-        document.getElementById('emp-form-role').value = emp.role; document.getElementById('emp-form-jobdesk').value = (emp.jobdesk || []).join('\n');
+        document.getElementById('emp-form-role').value = emp.role; document.getElementById('emp-form-pin').value = emp.pin || '';
+        document.getElementById('emp-form-jobdesk').value = (emp.jobdesk || []).join('\n');
       } else {
         title.textContent = 'Tambah Karyawan Baru'; tplRow.classList.remove('hidden');
-        document.getElementById('form-employee').reset(); document.getElementById('emp-form-id').value = ''; document.getElementById('emp-form-template').value = 'default';
+        document.getElementById('form-employee').reset(); document.getElementById('emp-form-id').value = '';
+        document.getElementById('emp-form-pin').value = '';
+        document.getElementById('emp-form-template').value = 'default';
       }
       document.getElementById('employee-modal').classList.remove('hidden'); document.getElementById('employee-modal').classList.add('flex');
     };
     window.closeEmployeeModal = () => { document.getElementById('employee-modal').classList.add('hidden'); document.getElementById('employee-modal').classList.remove('flex'); };
-    window.deleteEmployee = function(empId) { if (!requireCeoAuth('menghapus karyawan')) return; if (appData.employees.length <= 1) { showToast('Minimal 1 karyawan.', 'error'); return; } appData.employees = appData.employees.filter(e => e.id !== empId); delete appData.kpiDefsByEmp[empId]; appData.tugas = appData.tugas.filter(t => t.empId !== empId); appData.absen = appData.absen.filter(a => a.empId !== empId); appData.evaluasi = appData.evaluasi.filter(ev => ev.empId !== empId); appData.bonus = (appData.bonus || []).filter(b => b.empId !== empId); saveData(); populateSelects(); renderCeoPortal(); renderKaryawanPortal(); showToast('Karyawan dihapus.', 'info'); };
+    window.deleteEmployee = function(empId) { if (!requireCeoAuth('menghapus karyawan')) return; if (appData.employees.length <= 1) { showToast('Minimal 1 karyawan.', 'error'); return; } appData.employees = appData.employees.filter(e => e.id !== empId); delete appData.kpiDefsByEmp[empId]; appData.tugas = appData.tugas.filter(t => t.empId !== empId); appData.absen = appData.absen.filter(a => a.empId !== empId); appData.evaluasi = appData.evaluasi.filter(ev => ev.empId !== empId); appData.bonus = (appData.bonus || []).filter(b => b.empId !== empId); if (activeEmployeeId === empId) logoutKaryawan(); saveData(); populateSelects(); renderCeoPortal(); renderKaryawanPortal(); showToast('Karyawan dihapus.', 'info'); };
     window.openTargetModal = function(empId) { if (!requireCeoAuth('mengubah target KPI')) return; if (!empId || empId === 'ALL') return; const emp = getEmployeeById(empId), defs = getEmpKpiDefs(empId); document.getElementById('target-modal-title').textContent = `Target KPI: ${emp.name}`; document.getElementById('target-emp-id').value = empId; document.getElementById('target-kpi-fields').innerHTML = defs.map(d => d.type === 'checkbox' ? `<div class="p-3 rounded-xl border border-line bg-canvas text-xs flex items-center justify-between"><span class="font-semibold text-ink">${escapeHtml(d.label)}</span><span class="font-bold text-emerald-700">✓ Centang</span></div>` : `<div><label class="block text-xs font-semibold text-[#5C5666] mb-1">${escapeHtml(d.label)} (${escapeHtml(d.unit)})</label><input type="number" step="0.5" min="0" data-target-key="${escapeHtml(d.key)}" value="${d.target}" required class="input-light w-full px-3 py-2 text-sm" /></div>`).join(''); document.getElementById('target-modal').classList.remove('hidden'); document.getElementById('target-modal').classList.add('flex'); };
     window.closeTargetModal = () => { document.getElementById('target-modal').classList.add('hidden'); document.getElementById('target-modal').classList.remove('flex'); };
     window.openEditAbsenModal = function(id) { if (!requireCeoAuth('mengedit absensi')) return; const a = appData.absen.find(x => x.id === id); if (!a) return; document.getElementById('edit-absen-id').value = a.id; document.getElementById('edit-absen-date').value = a.date; document.getElementById('edit-absen-status').value = a.status; document.getElementById('edit-absen-in').value = a.checkIn || '-'; document.getElementById('edit-absen-out').value = a.checkOut || '-'; document.getElementById('edit-absen-note').value = a.note || ''; document.getElementById('edit-absen-modal').classList.remove('hidden'); document.getElementById('edit-absen-modal').classList.add('flex'); };
@@ -1297,7 +1346,23 @@
       syncFromSupabase();
       bindFileInput('ceo-daily-file', 'ceo-daily-file-label', v => { ceoUploadedFile = v; }); bindFileInput('tugas-file', 'tugas-file-label', v => { karyawanUploadedFile = v; });
       document.getElementById('absen-photo-input').addEventListener('change', e => { const file = e.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { const img = new Image(); img.onload = () => { showAbsenPhotoPreview(compressImageToDataUrl(img, 640, 0.72, false)); }; img.src = reader.result; }; reader.readAsDataURL(file); });
-      document.getElementById('karyawan-active-select').addEventListener('change', e => { renderDynamicKpiInputs('tugas-kpi-inputs', e.target.value, 'tkpi'); renderKaryawanPortal(); });
+      document.getElementById('form-k-login').addEventListener('submit', e => {
+        e.preventDefault();
+        const empId = document.getElementById('k-login-emp').value;
+        const pinInput = document.getElementById('k-login-pin').value.trim();
+        const emp = appData.employees.find(x => x.id === empId);
+        if (emp && String(emp.pin || '') === pinInput) {
+          activeEmployeeId = emp.id;
+          sessionStorage.setItem('nmc_active_emp_id', activeEmployeeId);
+          document.getElementById('k-login-error').classList.add('hidden');
+          document.getElementById('k-login-pin').value = '';
+          renderDynamicKpiInputs('tugas-kpi-inputs', activeEmployeeId, 'tkpi');
+          renderKaryawanPortal();
+          showToast(`Selamat datang, ${emp.name}!`);
+        } else {
+          document.getElementById('k-login-error').classList.remove('hidden');
+        }
+      });
       document.getElementById('ceo-daily-emp').addEventListener('change', e => { renderDynamicKpiInputs('ceo-daily-kpi-inputs', e.target.value, 'cdkpi'); });
       document.getElementById('ceo-karyawan-select').addEventListener('change', renderCeoKaryawan); document.getElementById('ceo-kpi-select').addEventListener('change', renderCeoKpi);
       document.getElementById('bonus-filter-month').addEventListener('change', renderCeoBonus);
@@ -1309,18 +1374,10 @@
         e.preventDefault(); if (!requireCeoAuth('menyimpan bonus')) return;
         appData.bonus = appData.bonus || [];
         appData.bonus.push({
-          id: 'bon-' + Date.now(),
-          empId: document.getElementById('bonus-emp').value,
-          month: document.getElementById('bonus-month').value,
-          acc: document.getElementById('bonus-acc').value,
-          targetNote: document.getElementById('bonus-target-note').value.trim(),
-          amount: Number(document.getElementById('bonus-amount').value) || 0
+          id: 'bon-' + Date.now(), empId: document.getElementById('bonus-emp').value, month: document.getElementById('bonus-month').value,
+          acc: document.getElementById('bonus-acc').value, targetNote: document.getElementById('bonus-target-note').value.trim(), amount: Number(document.getElementById('bonus-amount').value) || 0
         });
-        saveData();
-        document.getElementById('bonus-target-note').value = '';
-        document.getElementById('bonus-amount').value = '';
-        renderCeoBonus();
-        showToast('Rekapan bonus tersimpan!');
+        saveData(); document.getElementById('bonus-target-note').value = ''; document.getElementById('bonus-amount').value = ''; renderCeoBonus(); showToast('Rekapan bonus tersimpan!');
       });
       document.getElementById('form-custom-kpi').addEventListener('submit', e => {
         e.preventDefault(); if (!requireCeoAuth('menyimpan Custom KPI')) return;
@@ -1329,28 +1386,28 @@
         const unit = type === 'checkbox' ? 'centang' : (document.getElementById('ckpi-unit').value.trim() || 'kali'), target = type === 'checkbox' ? 1 : (Number(document.getElementById('ckpi-target').value) || 0);
         const targetEmpIds = scope === 'global' ? appData.employees.map(x => x.id) : [empId];
         targetEmpIds.forEach(id => { const defs = getEmpKpiDefs(id); if (editKey && scope === 'employee') { const found = defs.find(d => d.key === editKey); if (found) { found.label = label; found.type = type; found.unit = unit; found.target = target; } } else defs.push({ key: slugKey(label), label, type, unit, target }); });
-        saveData(); closeCustomKpiModal(); renderDynamicKpiInputs('ceo-daily-kpi-inputs', document.getElementById('ceo-daily-emp').value, 'cdkpi'); renderDynamicKpiInputs('tugas-kpi-inputs', document.getElementById('karyawan-active-select').value, 'tkpi'); renderCeoKpi(); showToast(scope === 'global' ? 'KPI ditambahkan ke semua tim!' : 'Custom KPI disimpan!');
+        saveData(); closeCustomKpiModal(); renderDynamicKpiInputs('ceo-daily-kpi-inputs', document.getElementById('ceo-daily-emp').value, 'cdkpi'); if (activeEmployeeId) renderDynamicKpiInputs('tugas-kpi-inputs', activeEmployeeId, 'tkpi'); renderCeoKpi(); showToast(scope === 'global' ? 'KPI ditambahkan ke semua tim!' : 'Custom KPI disimpan!');
       });
-      document.getElementById('form-absen').addEventListener('submit', e => { e.preventDefault(); if (!pendingAbsenPhoto) { document.getElementById('absen-photo-error').classList.remove('hidden'); showToast('Wajib foto selfie!', 'error'); return; } appData.absen.push({ id: 'abs-' + Date.now(), empId: document.getElementById('karyawan-active-select').value, date: getTodayISO(), status: document.getElementById('absen-status').value, checkIn: new Date().toTimeString().slice(0, 5), checkOut: '-', note: document.getElementById('absen-note').value.trim(), gps: pendingGpsText, photo: pendingAbsenPhoto }); saveData(); document.getElementById('absen-note').value = ''; pendingGpsText = ''; document.getElementById('absen-gps-text').textContent = 'Belum diambil (opsional)'; resetAbsenPhoto(); renderKaryawanPortal(); if (isCeoAuthenticated) renderCeoPortal(); showToast('Absen tercatat!'); });
-      document.getElementById('form-tugas').addEventListener('submit', e => { e.preventDefault(); const empId = document.getElementById('karyawan-active-select').value; appData.tugas.push({ id: 'tug-' + Date.now(), empId, date: document.getElementById('tugas-date').value, metrics: collectKpiInputs('tugas-kpi-inputs'), desc: document.getElementById('tugas-desc').value.trim(), extra: { kendala: document.getElementById('tugas-kendala').value.trim(), hasil: document.getElementById('tugas-hasil').value.trim(), evaluasi: document.getElementById('tugas-evaluasi').value.trim() }, status: 'Pending', rejectReason: '', evidenceLink: document.getElementById('tugas-link').value.trim(), evidenceName: karyawanUploadedFile?.name || '', evidenceType: karyawanUploadedFile?.type || '', evidenceData: karyawanUploadedFile?.dataUrl || '' }); saveData(); document.getElementById('form-tugas').reset(); document.getElementById('tugas-date').value = getTodayISO(); renderDynamicKpiInputs('tugas-kpi-inputs', empId, 'tkpi'); karyawanUploadedFile = null; document.getElementById('tugas-file-label').textContent = 'Foto, video atau tautan'; renderKaryawanPortal(); if (isCeoAuthenticated) renderCeoPortal(); updatePendingBadge(); showToast('Laporan terkirim!'); });
+      document.getElementById('form-absen').addEventListener('submit', e => { e.preventDefault(); if (!activeEmployeeId) return; if (!pendingAbsenPhoto) { document.getElementById('absen-photo-error').classList.remove('hidden'); showToast('Wajib foto selfie!', 'error'); return; } appData.absen.push({ id: 'abs-' + Date.now(), empId: activeEmployeeId, date: getTodayISO(), status: document.getElementById('absen-status').value, checkIn: new Date().toTimeString().slice(0, 5), checkOut: '-', note: document.getElementById('absen-note').value.trim(), gps: pendingGpsText, photo: pendingAbsenPhoto }); saveData(); document.getElementById('absen-note').value = ''; pendingGpsText = ''; document.getElementById('absen-gps-text').textContent = 'Belum diambil (opsional)'; resetAbsenPhoto(); renderKaryawanPortal(); if (isCeoAuthenticated) renderCeoPortal(); showToast('Absen tercatat!'); });
+      document.getElementById('form-tugas').addEventListener('submit', e => { e.preventDefault(); if (!activeEmployeeId) return; appData.tugas.push({ id: 'tug-' + Date.now(), empId: activeEmployeeId, date: document.getElementById('tugas-date').value, metrics: collectKpiInputs('tugas-kpi-inputs'), desc: document.getElementById('tugas-desc').value.trim(), extra: { kendala: document.getElementById('tugas-kendala').value.trim(), hasil: document.getElementById('tugas-hasil').value.trim(), evaluasi: document.getElementById('tugas-evaluasi').value.trim() }, status: 'Pending', rejectReason: '', evidenceLink: document.getElementById('tugas-link').value.trim(), evidenceName: karyawanUploadedFile?.name || '', evidenceType: karyawanUploadedFile?.type || '', evidenceData: karyawanUploadedFile?.dataUrl || '' }); saveData(); document.getElementById('form-tugas').reset(); document.getElementById('tugas-date').value = getTodayISO(); renderDynamicKpiInputs('tugas-kpi-inputs', activeEmployeeId, 'tkpi'); karyawanUploadedFile = null; document.getElementById('tugas-file-label').textContent = 'Foto, video atau tautan'; renderKaryawanPortal(); if (isCeoAuthenticated) renderCeoPortal(); updatePendingBadge(); showToast('Laporan terkirim!'); });
       document.getElementById('form-ceo-daily').addEventListener('submit', e => { e.preventDefault(); if (!requireCeoAuth('mengirim laporan CEO')) return; const empId = document.getElementById('ceo-daily-emp').value, auto = document.getElementById('ceo-daily-auto-verify').checked; appData.tugas.push({ id: 'tug-' + Date.now(), empId, date: document.getElementById('ceo-daily-date').value, metrics: collectKpiInputs('ceo-daily-kpi-inputs'), desc: document.getElementById('ceo-daily-desc').value.trim(), extra: { kendala: document.getElementById('ceo-daily-kendala').value.trim(), hasil: document.getElementById('ceo-daily-hasil').value.trim(), evaluasi: document.getElementById('ceo-daily-evaluasi').value.trim() }, status: auto ? 'Disetujui' : 'Pending', rejectReason: '', evidenceLink: document.getElementById('ceo-daily-link').value.trim(), evidenceName: ceoUploadedFile?.name || '', evidenceType: ceoUploadedFile?.type || '', evidenceData: ceoUploadedFile?.dataUrl || '' }); saveData(); document.getElementById('form-ceo-daily').reset(); document.getElementById('ceo-daily-date').value = getTodayISO(); document.getElementById('ceo-daily-auto-verify').checked = true; renderDynamicKpiInputs('ceo-daily-kpi-inputs', empId, 'cdkpi'); ceoUploadedFile = null; document.getElementById('ceo-daily-file-label').textContent = 'Foto, video atau tautan'; renderCeoPortal(); renderKaryawanPortal(); showToast(auto ? 'Laporan tersimpan & diverifikasi!' : 'Masuk antrean verifikasi.'); });
       document.getElementById('form-reject').addEventListener('submit', e => { e.preventDefault(); if (!requireCeoAuth('menolak laporan')) return; const t = appData.tugas.find(x => x.id === document.getElementById('reject-tugas-id').value); if (t) { t.status = 'Ditolak'; t.rejectReason = document.getElementById('reject-reason').value.trim(); saveData(); renderCeoPortal(); renderKaryawanPortal(); } closeRejectModal(); });
       document.getElementById('form-ceo-eval').addEventListener('submit', e => { e.preventDefault(); if (!requireCeoAuth('menyimpan evaluasi')) return; appData.evaluasi.push({ id: 'ev-' + Date.now(), empId: document.getElementById('eval-emp').value, week: document.getElementById('eval-week').value.trim(), score: Number(document.getElementById('eval-score').value) || 0, feedback: document.getElementById('eval-feedback').value.trim(), plan: document.getElementById('eval-plan').value.trim() }); saveData(); document.getElementById('eval-feedback').value = ''; document.getElementById('eval-plan').value = ''; renderCeoPortal(); renderKaryawanPortal(); showToast('Evaluasi disimpan!'); });
       document.getElementById('form-employee').addEventListener('submit', e => {
         e.preventDefault(); if (!requireCeoAuth('menyimpan karyawan')) return;
-        const id = document.getElementById('emp-form-id').value, name = document.getElementById('emp-form-name').value.trim(), role = document.getElementById('emp-form-role').value.trim(), jobdesk = document.getElementById('emp-form-jobdesk').value.split('\n').map(s => s.trim()).filter(Boolean);
+        const id = document.getElementById('emp-form-id').value, name = document.getElementById('emp-form-name').value.trim(), role = document.getElementById('emp-form-role').value.trim(), pin = document.getElementById('emp-form-pin').value.trim(), jobdesk = document.getElementById('emp-form-jobdesk').value.split('\n').map(s => s.trim()).filter(Boolean);
         if (id) {
           const emp = appData.employees.find(x => x.id === id);
-          if (emp) { emp.name = name; emp.role = role; emp.label = `${name} – ${role}`; emp.jobdesk = jobdesk; }
+          if (emp) { emp.name = name; emp.role = role; emp.pin = pin; emp.label = `${name} – ${role}`; emp.jobdesk = jobdesk; }
         } else {
           const nid = 'emp-' + Date.now();
           const tpl = document.getElementById('emp-form-template')?.value || 'default';
-          appData.employees.push({ id: nid, name, role, label: `${name} – ${role}`, jobdesk });
+          appData.employees.push({ id: nid, pin, name, role, label: `${name} – ${role}`, jobdesk });
           appData.kpiDefsByEmp[nid] = tpl === 'custom'
             ? [{ key: slugKey('kpi_awal'), label: 'Target Harian', unit: 'kali', target: 1, type: 'number' }]
             : cloneDefs(KPI_TEMPLATE_MAP[tpl] || DEFAULT_KPI_DEFS);
         }
-        saveData(); closeEmployeeModal(); populateSelects(); renderCeoPortal(); renderKaryawanPortal(); showToast('Data karyawan disimpan!');
+        saveData(); closeEmployeeModal(); populateSelects(); renderCeoPortal(); renderKaryawanPortal(); showToast('Data karyawan & PIN disimpan!');
       });
       document.getElementById('form-target').addEventListener('submit', e => { e.preventDefault(); if (!requireCeoAuth('menyimpan target')) return; const empId = document.getElementById('target-emp-id').value, defs = getEmpKpiDefs(empId); document.querySelectorAll('#target-kpi-fields [data-target-key]').forEach(inp => { const found = defs.find(d => d.key === inp.dataset.targetKey); if (found && found.type !== 'checkbox') found.target = Number(inp.value) || 0; }); saveData(); closeTargetModal(); renderCeoPortal(); showToast('Target KPI disimpan!'); });
       document.getElementById('form-edit-absen').addEventListener('submit', e => { e.preventDefault(); if (!requireCeoAuth('mengubah absensi')) return; const a = appData.absen.find(x => x.id === document.getElementById('edit-absen-id').value); if (a) { a.date = document.getElementById('edit-absen-date').value; a.status = document.getElementById('edit-absen-status').value; a.checkIn = document.getElementById('edit-absen-in').value.trim() || '-'; a.checkOut = document.getElementById('edit-absen-out').value.trim() || '-'; a.note = document.getElementById('edit-absen-note').value.trim(); saveData(); renderCeoPortal(); renderKaryawanPortal(); } closeEditAbsenModal(); });
