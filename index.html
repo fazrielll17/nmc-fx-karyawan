@@ -127,7 +127,7 @@
           <div id="ceo-session-bar" class="hidden items-center gap-1.5">
             <button onclick="lockCeo()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-red-50 text-red-600 hover:bg-red-100 border border-red-200 transition"><i class="fa-solid fa-lock text-[10px]"></i><span class="hidden sm:inline">Kunci CEO</span></button>
           </div>
-          <button id="btn-reset-data" title="Reset Data ke Default" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-canvas hover:bg-[#EFEDE6] text-ink border border-line transition"><i class="fa-solid fa-rotate-right text-[10px]"></i><span class="hidden sm:inline">Reset</span></button>
+          <button id="btn-reset-data" title="Reset Data ke Default" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-canvas hover:bg-[#EFEDE6] text-ink border border-line transition"><i class="fa-solid fa-rotate-right text-[10px]"></i><span class="hidden sm:inline">Reset</span></button>
           <div class="flex items-center gap-2 pl-2 border-l border-line">
             <div id="topbar-avatar" class="w-8 h-8 rounded-full bg-plum text-limeaccent font-bold text-xs flex items-center justify-center shrink-0">A</div>
             <div class="hidden sm:block leading-tight">
@@ -663,7 +663,7 @@
     const CEO_PASSWORD = '2026';
 
     // === KONFIGURASI SUPABASE NMC FX ===
-   const SUPABASE_URL = 'https://xuiblstegfttxkgwsyzp.supabase.co';
+    const SUPABASE_URL = 'https://xuiblstegfttxkgwsyzp.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_ZtybffieBs4TDRYeP8yxQw_IknECWag';
     const SUPABASE_ROW_ID = 'main';
     const sbClient = (window.supabase && SUPABASE_URL.startsWith('http'))
@@ -1042,6 +1042,7 @@
     window.switchPortal = function(portal) {
       if (portal === 'ceo' && !isCeoAuthenticated) { openCeoLoginModal(); return; }
       activePortal = portal; const isCeo = portal === 'ceo';
+      document.getElementById('btn-reset-data').classList.toggle('hidden', !isCeo);
       document.getElementById('portal-btn-ceo').className = isCeo ? 'py-1.5 px-2 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5 bg-limeaccent text-ink' : 'py-1.5 px-2 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5 text-[#C7C0D1] hover:text-white';
       document.getElementById('portal-btn-karyawan').className = !isCeo ? 'py-1.5 px-2 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5 bg-limeaccent text-ink' : 'py-1.5 px-2 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5 text-[#C7C0D1] hover:text-white';
       document.getElementById('sidebar-nav-ceo').classList.toggle('hidden', !isCeo); document.getElementById('sidebar-nav-karyawan').classList.toggle('hidden', isCeo);
@@ -1085,7 +1086,6 @@
 
     function populateSelects() {
       const n = appData.employees.map(e => `<option value="${escapeHtml(e.id)}">${escapeHtml(e.name)}</option>`).join('');
-      const l = appData.employees.map(e => `<option value="${escapeHtml(e.id)}">${escapeHtml(e.label)}</option>`).join('');
       const firstId = appData.employees[0]?.id || '';
       fillSelect('karyawan-active-select', n, firstId); fillSelect('ceo-karyawan-select', n, firstId); fillSelect('ceo-daily-emp', n, firstId);
       fillSelect('ceo-kpi-select', `<option value="ALL">Semua Team</option>` + n, firstId); fillSelect('eval-emp', n, firstId);
@@ -1288,7 +1288,9 @@
       const today = getTodayISO(), curMonth = getCurrentMonthISO();
       document.getElementById('tugas-date').value = today; document.getElementById('ceo-daily-date').value = today; document.getElementById('ceo-absen-filter-date').value = today;
       document.getElementById('bonus-month').value = curMonth;
-      populateSelects(); updateCeoAuthUI(); renderKaryawanPortal(); updateClock(); setInterval(updateClock, 1000);
+      populateSelects(); updateCeoAuthUI();
+      document.getElementById('btn-reset-data').classList.toggle('hidden', activePortal !== 'ceo');
+      renderKaryawanPortal(); updateClock(); setInterval(updateClock, 1000);
       syncFromSupabase();
       bindFileInput('ceo-daily-file', 'ceo-daily-file-label', v => { ceoUploadedFile = v; }); bindFileInput('tugas-file', 'tugas-file-label', v => { karyawanUploadedFile = v; });
       document.getElementById('absen-photo-input').addEventListener('change', e => { const file = e.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { const img = new Image(); img.onload = () => { showAbsenPhotoPreview(compressImageToDataUrl(img, 640, 0.72, false)); }; img.src = reader.result; }; reader.readAsDataURL(file); });
