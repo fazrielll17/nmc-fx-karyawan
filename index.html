@@ -227,9 +227,12 @@
                   <div><label for="ceo-daily-date" class="block text-xs text-[#5C5666] font-semibold mb-1.5">Tanggal</label><input type="date" id="ceo-daily-date" required class="input-light w-full px-3.5 py-2.5 text-sm" /></div>
                 </div>
                 <div>
-                  <div class="flex items-center justify-between mb-1.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                     <span class="text-xs text-[#5C5666] font-semibold">Realisasi Indikator KPI</span>
-                    <span class="text-[11px] text-emerald-600 font-semibold">Sinkron dengan Custom KPI CEO</span>
+                    <div class="flex items-center gap-2">
+                      <span class="text-[11px] text-emerald-600 font-semibold">Sinkron dengan Custom KPI CEO</span>
+                      <button type="button" onclick="openAddKpiModal('employee', document.getElementById('ceo-daily-emp').value)" class="text-[11px] font-bold text-plum hover:underline">+ Atur KPI</button>
+                    </div>
                   </div>
                   <div id="ceo-daily-kpi-inputs" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
                 </div>
@@ -249,7 +252,7 @@
                   </label>
                   <input type="url" id="ceo-daily-link" placeholder="Opsional: tautan Google Drive / IG / TikTok..." class="input-light w-full px-3.5 py-2 text-xs" />
                 </div>
-                <label class="inline-flex items-center gap-2 text-xs text-[#5C5666] cursor-pointer select-none"><input type="checkbox" id="ceo-daily-auto-verify" checked class="accent-[#1E1629] rounded" /><span>Langsung verifikasi (Disetujui)</span></label>
+                <label class="inline-flex items-center gap-2 text-xs text-[#5C5666] cursor-pointer select-none"><input type="checkbox" id="ceo-daily-auto-verify" checked class="accent-[#1E1629] rounded" /><span>Langsung verifikasi (Disetujui · otomatis masuk KPI)</span></label>
                 <button type="submit" class="btn-lime w-full py-3 text-sm"><i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim Laporan</button>
               </form>
             </div>
