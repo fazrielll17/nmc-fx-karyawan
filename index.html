@@ -124,6 +124,9 @@
           <span id="header-clock" class="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold text-[#5C5666] bg-canvas border border-line px-3 py-1.5 rounded-full tabular-nums">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>--:--:-- WIB
           </span>
+          <button id="btn-emp-logout" onclick="logoutKaryawan()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 transition">
+            <i class="fa-solid fa-right-from-bracket text-[10px]"></i><span>Logout</span>
+          </button>
           <div id="ceo-session-bar" class="hidden items-center gap-1.5">
             <button onclick="lockCeo()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-red-50 text-red-600 hover:bg-red-100 border border-red-200 transition"><i class="fa-solid fa-lock text-[10px]"></i><span class="hidden sm:inline">Kunci CEO</span></button>
           </div>
@@ -990,6 +993,15 @@
       }
     };
 
+    window.logoutKaryawan = function() {
+      const sel = document.getElementById('karyawan-active-select');
+      const activeId = sel?.value || lastActiveEmpId || appData.employees[0]?.id || '';
+      stopAbsenCamera();
+      unlockedEmpIds.delete(activeId);
+      if (activeId) openEmpLoginModal(activeId);
+      showToast('Sesi karyawan dikunci. Masukkan PIN untuk masuk.', 'info');
+    };
+
     function calculateEmployeeKPI(empId, period = kpiPeriod) {
       const emp = getEmployeeById(empId), defs = getEmpKpiDefs(empId);
       const meta = getKpiPeriodMeta(period);
@@ -1110,9 +1122,10 @@
     }
 
     function updateCeoAuthUI() {
-      const bar = document.getElementById('ceo-session-bar'), lockIcon = document.getElementById('ceo-lock-icon');
+      const bar = document.getElementById('ceo-session-bar'), lockIcon = document.getElementById('ceo-lock-icon'), empLogoutBtn = document.getElementById('btn-emp-logout');
       if (isCeoAuthenticated) { bar.classList.remove('hidden'); bar.classList.add('flex'); lockIcon.className = 'fa-solid fa-crown text-[10px]'; }
       else { bar.classList.add('hidden'); bar.classList.remove('flex'); lockIcon.className = 'fa-solid fa-lock text-[10px]'; }
+      if (empLogoutBtn) empLogoutBtn.classList.toggle('hidden', activePortal !== 'karyawan');
       updatePendingBadge();
     }
 
@@ -1135,6 +1148,7 @@
       document.getElementById('topbar-portal-label').textContent = isCeo ? 'Panel admin' : 'Portal karyawan';
       document.getElementById('sidebar-role-title').textContent = isCeo ? 'Panel Admin / CEO' : 'Portal Karyawan';
       document.getElementById('sidebar-role-icon').className = isCeo ? 'fa-solid fa-shield-halved text-xs' : 'fa-solid fa-user text-xs';
+      updateCeoAuthUI();
       if (isCeo) { stopAbsenCamera(); document.getElementById('topbar-avatar').textContent = 'C'; document.getElementById('topbar-user-name').textContent = 'Admin / CEO'; document.getElementById('topbar-user-role').textContent = 'Manajemen'; renderCeoPortal(); }
       else renderKaryawanPortal();
       toggleMobileSidebar(false);
@@ -1468,8 +1482,8 @@
         saveData(); closeEmployeeModal(); populateSelects(); renderCeoPortal(); renderKaryawanPortal(); showToast('Data karyawan disimpan!');
       });
       document.getElementById('form-target').addEventListener('submit', e => { e.preventDefault(); if (!requireCeoAuth('menyimpan target')) return; const empId = document.getElementById('target-emp-id').value, defs = getEmpKpiDefs(empId); document.querySelectorAll('#target-kpi-fields [data-target-key]').forEach(inp => { const found = defs.find(d => d.key === inp.dataset.targetKey); if (found && found.type !== 'checkbox') found.target = Number(inp.value) || 0; }); saveData(); closeTargetModal(); renderCeoPortal(); showToast('Target KPI disimpan!'); });
-      document.getElementById('form-edit-absen').addEventListener('submit', e => { e.preventDefault(); if (!requireCeoAuth('mengubah absensi')) return; const a = appData.absen.find(x => x.id === document.getElementById('edit-absen-id').value); if (a) { a.date = document.getElementById('edit-absen-date').value; a.status = document.getElementById('edit-absen-status').value; a.checkIn = document.getElementById('edit-absen-in').value.trim() || '-'; a.checkOut = document.getElementById('edit-absen-out').value.trim() || '-'; a.note = document.getElementById('edit-absen-note').value.trim(); saveData(); renderCeoPortal(); renderKaryawanPortal(); } closeEditAbsenModal(); });
-      document.getElementById('form-edit-eval').addEventListener('submit', e => { e.preventDefault(); if (!requireCeoAuth('mengubah evaluasi')) return; const ev = appData.evaluasi.find(x => x.id === document.getElementById('edit-eval-id').value); if (ev) { ev.week = document.getElementById('edit-eval-week').value.trim(); ev.score = Number(document.getElementById('edit-eval-score').value) || 0; ev.feedback = document.getElementById('edit-eval-feedback').value.trim(); ev.plan = document.getElementById('edit-eval-plan').value.trim(); saveData(); renderCeoPortal(); renderKaryawanPortal(); } closeEditEvalModal(); });
+      document.getElementById('form-edit-absen').addEventListener('submit', e => { e.preventDefault(); if (!requireCeoAuth('mengedit absensi')) return; const a = appData.absen.find(x => x.id === document.getElementById('edit-absen-id').value); if (a) { a.date = document.getElementById('edit-absen-date').value; a.status = document.getElementById('edit-absen-status').value; a.checkIn = document.getElementById('edit-absen-in').value.trim() || '-'; a.checkOut = document.getElementById('edit-absen-out').value.trim() || '-'; a.note = document.getElementById('edit-absen-note').value.trim(); saveData(); renderCeoPortal(); renderKaryawanPortal(); } closeEditAbsenModal(); });
+      document.getElementById('form-edit-eval').addEventListener('submit', e => { e.preventDefault(); if (!requireCeoAuth('mengedit evaluasi')) return; const ev = appData.evaluasi.find(x => x.id === document.getElementById('edit-eval-id').value); if (ev) { ev.week = document.getElementById('edit-eval-week').value.trim(); ev.score = Number(document.getElementById('edit-eval-score').value) || 0; ev.feedback = document.getElementById('edit-eval-feedback').value.trim(); ev.plan = document.getElementById('edit-eval-plan').value.trim(); saveData(); renderCeoPortal(); renderKaryawanPortal(); } closeEditEvalModal(); });
     });
   </script>
 </body>
