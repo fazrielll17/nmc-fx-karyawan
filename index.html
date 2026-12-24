@@ -534,6 +534,33 @@
     </div>
   </div>
 
+  <div id="emp-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="card max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-plum text-limeaccent flex items-center justify-center"><i class="fa-solid fa-user-lock"></i></div>
+          <div>
+            <h3 id="emp-login-title" class="text-base font-bold text-ink">Login Karyawan</h3>
+            <p class="text-xs text-[#6E6977]">Masukkan PIN / Password akun</p>
+          </div>
+        </div>
+        <button onclick="closeEmpLoginModal()" class="text-[#7B7685] hover:text-ink p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="form-emp-login" class="space-y-3.5">
+        <input type="hidden" id="emp-login-target-id" />
+        <div>
+          <label for="emp-password-input" class="block text-xs font-semibold text-[#5C5666] mb-1">Password / PIN</label>
+          <input type="password" id="emp-password-input" required placeholder="Masukkan PIN..." class="input-light w-full px-3.5 py-2.5 text-sm" />
+          <p id="emp-login-error" class="hidden text-xs text-red-600 font-semibold mt-1.5">Password / PIN salah!</p>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeEmpLoginModal()" class="px-4 py-2 rounded-xl text-sm text-[#5C5666]">Batal</button>
+          <button type="submit" class="btn-lime px-5 py-2 text-sm">Masuk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="custom-kpi-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
     <div class="card max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -595,6 +622,10 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label for="emp-form-name" class="block text-xs font-semibold text-[#5C5666] mb-1">Nama</label><input type="text" id="emp-form-name" required class="input-light w-full px-3 py-2 text-sm" /></div>
           <div><label for="emp-form-role" class="block text-xs font-semibold text-[#5C5666] mb-1">Jabatan</label><input type="text" id="emp-form-role" required class="input-light w-full px-3 py-2 text-sm" /></div>
+        </div>
+        <div>
+          <label for="emp-form-password" class="block text-xs font-semibold text-[#5C5666] mb-1">Password / PIN Login Karyawan</label>
+          <input type="text" id="emp-form-password" required placeholder="Contoh: 1234" class="input-light w-full px-3 py-2 text-sm" />
         </div>
         <div id="emp-template-row">
           <label for="emp-form-template" class="block text-xs font-semibold text-[#5C5666] mb-1">Template KPI Awal (Karyawan Baru)</label>
@@ -679,7 +710,9 @@
     let isCeoAuthenticated = false;
     let activePortal = 'karyawan';
     let verifikasiFilter = 'Pending';
-    let kpiPeriod = 'daily'; // 'daily' | 'weekly' | 'monthly'
+    let kpiPeriod = 'daily';
+    let unlockedEmpIds = new Set();
+    let lastActiveEmpId = '';
     let pendingGpsText = '';
     let pendingAbsenPhoto = '';
     let absenCameraStream = null;
@@ -796,12 +829,12 @@
 
     function getSeedData() {
       const employees = [
-        { id: 'emp-adi', name: 'Adi', role: 'Co-Founder & Operational Manager', label: 'Adi – Co-Founder & Operational Manager', jobdesk: ['Monitoring operasional kantor & kinerja karyawan', 'Live streaming NMC FX & rekap Telegram/TikTok', 'Story IG & TikTok pribadi (3x) + promosi akun pribadi', 'Pemeriksaan Daily Report (100%) & verifikasi laporan', 'Laporan operasional (1x)'] },
-        { id: 'emp-putra', name: 'Putra', role: 'Admin NMC FX', label: 'Putra – Admin NMC FX', jobdesk: ['Leads masuk (10)', 'Follow up sesi 1 & 2 (15)', 'Registrasi (3) & FTD (1)', 'Promosi Telegram (3x) & Story WA (3x)', 'Komplain ditangani (100%)'] },
-        { id: 'emp-samuel', name: 'Samuel', role: 'Video Editor & Admin Clipper', label: 'Samuel – Video Editor & Admin Clipper', jobdesk: ['Editing video konten & clipper', 'Potong klip highlight live streaming', 'Siapkan aset visual Story IG'] },
-        { id: 'emp-risky', name: 'Risky', role: 'Analis Fundamental & Social Media Hiroki', label: 'Risky – Analis Fundamental & Social Media Hiroki', jobdesk: ['Analisis fundamental XAUUSD Win News (FOMC, NFP, CPI, PPI)', 'Info Win News (Win 4x / Loss)', 'Konten edukasi fundamental (1)', 'Posting sosmed (1x) & Story IG (3x)', 'Monitoring berita ekonomi harian'] },
-        { id: 'emp-zack', name: 'Zack', role: 'Analis Teknikal & Scalping', label: 'Zack – Analis Teknikal & Scalping', jobdesk: ['Mapping chart & setup scalping harian', 'Live Streaming sesi teknikal', 'Story IG update market'] },
-        { id: 'emp-mufti', name: 'Mufti', role: 'Graphic Designer & Social Media', label: 'Mufti – Graphic Designer & Social Media', jobdesk: ['Editing foto / desain konten (2 desain)', 'Mengelola Instagram & TikTok setiap hari', 'Content planning & jadwal posting (1x)', 'Story promosi IG (3) & video berita Claude AI (1)', 'Monitoring engagement & laporan kerja (1x)'] }
+        { id: 'emp-adi', name: 'Adi', password: '111', role: 'Co-Founder & Operational Manager', label: 'Adi – Co-Founder & Operational Manager', jobdesk: ['Monitoring operasional kantor & kinerja karyawan', 'Live streaming NMC FX & rekap Telegram/TikTok', 'Story IG & TikTok pribadi (3x) + promosi akun pribadi', 'Pemeriksaan Daily Report (100%) & verifikasi laporan', 'Laporan operasional (1x)'] },
+        { id: 'emp-putra', name: 'Putra', password: '222', role: 'Admin NMC FX', label: 'Putra – Admin NMC FX', jobdesk: ['Leads masuk (10)', 'Follow up sesi 1 & 2 (15)', 'Registrasi (3) & FTD (1)', 'Promosi Telegram (3x) & Story WA (3x)', 'Komplain ditangani (100%)'] },
+        { id: 'emp-samuel', name: 'Samuel', password: '333', role: 'Video Editor & Admin Clipper', label: 'Samuel – Video Editor & Admin Clipper', jobdesk: ['Editing video konten & clipper', 'Potong klip highlight live streaming', 'Siapkan aset visual Story IG'] },
+        { id: 'emp-risky', name: 'Risky', password: '444', role: 'Analis Fundamental & Social Media Hiroki', label: 'Risky – Analis Fundamental & Social Media Hiroki', jobdesk: ['Analisis fundamental XAUUSD Win News (FOMC, NFP, CPI, PPI)', 'Info Win News (Win 4x / Loss)', 'Konten edukasi fundamental (1)', 'Posting sosmed (1x) & Story IG (3x)', 'Monitoring berita ekonomi harian'] },
+        { id: 'emp-zack', name: 'Zack', password: '555', role: 'Analis Teknikal & Scalping', label: 'Zack – Analis Teknikal & Scalping', jobdesk: ['Mapping chart & setup scalping harian', 'Live Streaming sesi teknikal', 'Story IG update market'] },
+        { id: 'emp-mufti', name: 'Mufti', password: '666', role: 'Graphic Designer & Social Media', label: 'Mufti – Graphic Designer & Social Media', jobdesk: ['Editing foto / desain konten (2 desain)', 'Mengelola Instagram & TikTok setiap hari', 'Content planning & jadwal posting (1x)', 'Story promosi IG (3) & video berita Claude AI (1)', 'Monitoring engagement & laporan kerja (1x)'] }
       ];
       const kpiDefsByEmp = {
         'emp-adi': cloneDefs(ADI_KPI_DEFS),
@@ -817,6 +850,11 @@
     function normalizeAppData(parsed) {
       const seed = getSeedData();
       if (!parsed || !Array.isArray(parsed.employees) || !parsed.employees.length) return seed;
+      const defaultPassMap = { 'emp-adi': '111', 'emp-putra': '222', 'emp-samuel': '333', 'emp-risky': '444', 'emp-zack': '555', 'emp-mufti': '666' };
+      parsed.employees = parsed.employees.map(e => ({
+        ...e,
+        password: e.password ? String(e.password) : (defaultPassMap[e.id] || '1234')
+      }));
       parsed.kpiDefsByEmp = parsed.kpiDefsByEmp || {};
       parsed.employees.forEach(e => {
         const base = Array.isArray(parsed.kpiDefsByEmp[e.id]) && parsed.kpiDefsByEmp[e.id].length
@@ -899,7 +937,7 @@
       syncToSupabase(appData);
     }
 
-    function getEmployeeById(empId) { return appData.employees.find(e => e.id === empId) || appData.employees[0] || { id: '', name: '-', role: '-', label: '-', jobdesk: [] }; }
+    function getEmployeeById(empId) { return appData.employees.find(e => e.id === empId) || appData.employees[0] || { id: '', name: '-', role: '-', label: '-', password: '', jobdesk: [] }; }
     function getEmpKpiDefs(empId) { if (!appData.kpiDefsByEmp[empId]) appData.kpiDefsByEmp[empId] = cloneDefs(DEFAULT_KPI_DEFS); return appData.kpiDefsByEmp[empId]; }
 
     function showToast(msg, type = 'success') {
@@ -931,6 +969,26 @@
       if (!isCeoAuthenticated) { showToast(`Login CEO diperlukan untuk ${actionLabel}.`, 'error'); openCeoLoginModal(); return false; }
       return true;
     }
+
+    function openEmpLoginModal(empId) {
+      const emp = getEmployeeById(empId);
+      document.getElementById('emp-login-target-id').value = empId;
+      document.getElementById('emp-login-title').textContent = `Login ${emp.name}`;
+      document.getElementById('emp-password-input').value = '';
+      document.getElementById('emp-login-error').classList.add('hidden');
+      document.getElementById('emp-login-modal').classList.remove('hidden');
+      document.getElementById('emp-login-modal').classList.add('flex');
+      setTimeout(() => document.getElementById('emp-password-input').focus(), 50);
+    }
+
+    window.closeEmpLoginModal = function() {
+      document.getElementById('emp-login-modal').classList.add('hidden');
+      document.getElementById('emp-login-modal').classList.remove('flex');
+      const sel = document.getElementById('karyawan-active-select');
+      if (sel && lastActiveEmpId && [...sel.options].some(o => o.value === lastActiveEmpId)) {
+        sel.value = lastActiveEmpId;
+      }
+    };
 
     function calculateEmployeeKPI(empId, period = kpiPeriod) {
       const emp = getEmployeeById(empId), defs = getEmpKpiDefs(empId);
@@ -1118,6 +1176,7 @@
       fillSelect('ceo-kpi-select', `<option value="ALL">Semua Team</option>` + n, firstId); fillSelect('eval-emp', n, firstId);
       fillSelect('bonus-emp', n, firstId);
       fillSelect('ceo-absen-hist-emp', `<option value="ALL">Semua Karyawan</option>` + n, 'ALL'); fillSelect('ceo-verif-emp', `<option value="ALL">Semua Karyawan</option>` + n, 'ALL');
+      if (!lastActiveEmpId && firstId) lastActiveEmpId = firstId;
       renderDynamicKpiInputs('ceo-daily-kpi-inputs', document.getElementById('ceo-daily-emp').value, 'cdkpi');
       renderDynamicKpiInputs('tugas-kpi-inputs', document.getElementById('karyawan-active-select').value, 'tkpi');
     }
@@ -1155,7 +1214,7 @@
     function renderCeoKaryawan() {
       const emp = getEmployeeById(document.getElementById('ceo-karyawan-select').value), rep = calculateEmployeeKPI(emp.id);
       const jd = Array.isArray(emp.jobdesk) && emp.jobdesk.length ? emp.jobdesk : ['Menjalankan tugas sesuai arahan CEO'];
-      document.getElementById('ceo-karyawan-detail-card').innerHTML = `<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4"><div><h4 class="text-2xl font-extrabold text-ink">${escapeHtml(emp.name)}</h4><div class="text-sm font-semibold text-[#6E6977]">${escapeHtml(emp.role)}</div><div class="text-xs text-[#8A8592] pt-1">KPI Terverifikasi (${escapeHtml(rep.periodLabel)}): <strong class="text-ink">${rep.hasData ? rep.avgPct + '%' : '--%'}</strong> (${rep.verifiedCount} laporan)</div></div><div class="flex flex-wrap gap-2"><button onclick="openEmployeeModal('${escapeHtml(emp.id)}')" class="btn-lime px-3.5 py-2 text-xs"><i class="fa-solid fa-user-pen mr-1"></i>Edit Profil</button><button onclick="openTargetModal('${escapeHtml(emp.id)}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-canvas border border-line"><i class="fa-solid fa-sliders mr-1"></i>Target KPI</button><button onclick="deleteEmployee('${escapeHtml(emp.id)}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-line text-[#8A8592] hover:text-red-600"><i class="fa-solid fa-trash-can"></i></button></div></div><div class="pt-2 space-y-2"><div class="text-xs font-bold uppercase tracking-wider text-[#8A8592]">Jobdesk</div><ul class="space-y-2">${jd.map(j => `<li class="flex items-start gap-2.5 text-sm text-[#4A4454]"><i class="fa-solid fa-check text-emerald-600 text-xs mt-1"></i><span>${escapeHtml(j)}</span></li>`).join('')}</ul></div>`;
+      document.getElementById('ceo-karyawan-detail-card').innerHTML = `<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4"><div><h4 class="text-2xl font-extrabold text-ink">${escapeHtml(emp.name)}</h4><div class="text-sm font-semibold text-[#6E6977]">${escapeHtml(emp.role)}</div><div class="text-xs text-[#8A8592] pt-1">PIN Login: <strong class="text-plum font-mono">${escapeHtml(emp.password || '1234')}</strong> · KPI (${escapeHtml(rep.periodLabel)}): <strong class="text-ink">${rep.hasData ? rep.avgPct + '%' : '--%'}</strong> (${rep.verifiedCount} laporan)</div></div><div class="flex flex-wrap gap-2"><button onclick="openEmployeeModal('${escapeHtml(emp.id)}')" class="btn-lime px-3.5 py-2 text-xs"><i class="fa-solid fa-user-pen mr-1"></i>Edit Profil</button><button onclick="openTargetModal('${escapeHtml(emp.id)}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-canvas border border-line"><i class="fa-solid fa-sliders mr-1"></i>Target KPI</button><button onclick="deleteEmployee('${escapeHtml(emp.id)}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-line text-[#8A8592] hover:text-red-600"><i class="fa-solid fa-trash-can"></i></button></div></div><div class="pt-2 space-y-2"><div class="text-xs font-bold uppercase tracking-wider text-[#8A8592]">Jobdesk</div><ul class="space-y-2">${jd.map(j => `<li class="flex items-start gap-2.5 text-sm text-[#4A4454]"><i class="fa-solid fa-check text-emerald-600 text-xs mt-1"></i><span>${escapeHtml(j)}</span></li>`).join('')}</ul></div>`;
       document.getElementById('ceo-karyawan-grid').innerHTML = appData.employees.map(e => `<button onclick="document.getElementById('ceo-karyawan-select').value='${escapeHtml(e.id)}'; renderCeoKaryawan();" class="text-left card p-3.5 flex items-center gap-3 ${e.id === emp.id ? 'border-plum ring-1 ring-plum' : ''}"><div class="w-9 h-9 rounded-full bg-plum text-limeaccent font-bold text-xs flex items-center justify-center shrink-0">${escapeHtml(getInitial(e.name))}</div><div class="min-w-0"><div class="text-sm font-bold text-ink truncate">${escapeHtml(e.name)}</div><div class="text-[11px] text-[#6E6977] truncate">${escapeHtml(e.role)}</div></div></button>`).join('');
     }
 
@@ -1277,10 +1336,14 @@
         const emp = getEmployeeById(empId);
         title.textContent = `Edit Karyawan: ${emp.name}`; tplRow.classList.add('hidden');
         document.getElementById('emp-form-id').value = empId; document.getElementById('emp-form-name').value = emp.name;
-        document.getElementById('emp-form-role').value = emp.role; document.getElementById('emp-form-jobdesk').value = (emp.jobdesk || []).join('\n');
+        document.getElementById('emp-form-role').value = emp.role;
+        document.getElementById('emp-form-password').value = emp.password || '1234';
+        document.getElementById('emp-form-jobdesk').value = (emp.jobdesk || []).join('\n');
       } else {
         title.textContent = 'Tambah Karyawan Baru'; tplRow.classList.remove('hidden');
-        document.getElementById('form-employee').reset(); document.getElementById('emp-form-id').value = ''; document.getElementById('emp-form-template').value = 'default';
+        document.getElementById('form-employee').reset(); document.getElementById('emp-form-id').value = '';
+        document.getElementById('emp-form-password').value = '1234';
+        document.getElementById('emp-form-template').value = 'default';
       }
       document.getElementById('employee-modal').classList.remove('hidden'); document.getElementById('employee-modal').classList.add('flex');
     };
@@ -1321,13 +1384,41 @@
       syncFromSupabase();
       bindFileInput('ceo-daily-file', 'ceo-daily-file-label', v => { ceoUploadedFile = v; }); bindFileInput('tugas-file', 'tugas-file-label', v => { karyawanUploadedFile = v; });
       document.getElementById('absen-photo-input').addEventListener('change', e => { const file = e.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { const img = new Image(); img.onload = () => { showAbsenPhotoPreview(compressImageToDataUrl(img, 640, 0.72, false)); }; img.src = reader.result; }; reader.readAsDataURL(file); });
-      document.getElementById('karyawan-active-select').addEventListener('change', e => { renderDynamicKpiInputs('tugas-kpi-inputs', e.target.value, 'tkpi'); renderKaryawanPortal(); });
+      document.getElementById('karyawan-active-select').addEventListener('change', e => {
+        const newEmpId = e.target.value;
+        if (!isCeoAuthenticated && !unlockedEmpIds.has(newEmpId)) {
+          openEmpLoginModal(newEmpId);
+          return;
+        }
+        lastActiveEmpId = newEmpId;
+        renderDynamicKpiInputs('tugas-kpi-inputs', newEmpId, 'tkpi');
+        renderKaryawanPortal();
+      });
+      document.getElementById('form-emp-login').addEventListener('submit', e => {
+        e.preventDefault();
+        const targetId = document.getElementById('emp-login-target-id').value;
+        const emp = getEmployeeById(targetId);
+        const input = document.getElementById('emp-password-input').value.trim();
+        const expected = String(emp.password || '1234');
+        if (input === expected) {
+          unlockedEmpIds.add(targetId);
+          lastActiveEmpId = targetId;
+          document.getElementById('karyawan-active-select').value = targetId;
+          document.getElementById('emp-login-modal').classList.add('hidden');
+          document.getElementById('emp-login-modal').classList.remove('flex');
+          renderDynamicKpiInputs('tugas-kpi-inputs', targetId, 'tkpi');
+          renderKaryawanPortal();
+          showToast(`Berhasil masuk sebagai ${emp.name}!`);
+        } else {
+          document.getElementById('emp-login-error').classList.remove('hidden');
+        }
+      });
       document.getElementById('ceo-daily-emp').addEventListener('change', e => { renderDynamicKpiInputs('ceo-daily-kpi-inputs', e.target.value, 'cdkpi'); });
       document.getElementById('ceo-karyawan-select').addEventListener('change', renderCeoKaryawan); document.getElementById('ceo-kpi-select').addEventListener('change', renderCeoKpi);
       document.getElementById('bonus-filter-month').addEventListener('change', renderCeoBonus);
       ['ceo-absen-filter-date', 'ceo-absen-filter-status', 'ceo-absen-hist-emp'].forEach(id => document.getElementById(id).addEventListener('change', renderCeoAbsensi));
       document.getElementById('ceo-verif-emp').addEventListener('change', renderCeoVerifikasi); document.getElementById('ceo-rekap-period').addEventListener('change', renderCeoRekap);
-      document.getElementById('btn-reset-data').addEventListener('click', () => { appData = getSeedData(); saveData(); populateSelects(); renderKaryawanPortal(); if (isCeoAuthenticated) renderCeoPortal(); showToast('Data direset ke default v6.', 'info'); });
+      document.getElementById('btn-reset-data').addEventListener('click', () => { appData = getSeedData(); unlockedEmpIds.clear(); saveData(); populateSelects(); renderKaryawanPortal(); if (isCeoAuthenticated) renderCeoPortal(); showToast('Data direset ke default v6.', 'info'); });
       document.getElementById('form-ceo-login').addEventListener('submit', e => { e.preventDefault(); if (document.getElementById('ceo-password-input').value === CEO_PASSWORD) { isCeoAuthenticated = true; closeCeoLoginModal(); updateCeoAuthUI(); switchPortal('ceo'); showToast('Login CEO berhasil!'); } else document.getElementById('ceo-login-error').classList.remove('hidden'); });
       document.getElementById('form-ceo-bonus').addEventListener('submit', e => {
         e.preventDefault(); if (!requireCeoAuth('menyimpan bonus')) return;
@@ -1362,14 +1453,14 @@
       document.getElementById('form-ceo-eval').addEventListener('submit', e => { e.preventDefault(); if (!requireCeoAuth('menyimpan evaluasi')) return; appData.evaluasi.push({ id: 'ev-' + Date.now(), empId: document.getElementById('eval-emp').value, week: document.getElementById('eval-week').value.trim(), score: Number(document.getElementById('eval-score').value) || 0, feedback: document.getElementById('eval-feedback').value.trim(), plan: document.getElementById('eval-plan').value.trim() }); saveData(); document.getElementById('eval-feedback').value = ''; document.getElementById('eval-plan').value = ''; renderCeoPortal(); renderKaryawanPortal(); showToast('Evaluasi disimpan!'); });
       document.getElementById('form-employee').addEventListener('submit', e => {
         e.preventDefault(); if (!requireCeoAuth('menyimpan karyawan')) return;
-        const id = document.getElementById('emp-form-id').value, name = document.getElementById('emp-form-name').value.trim(), role = document.getElementById('emp-form-role').value.trim(), jobdesk = document.getElementById('emp-form-jobdesk').value.split('\n').map(s => s.trim()).filter(Boolean);
+        const id = document.getElementById('emp-form-id').value, name = document.getElementById('emp-form-name').value.trim(), role = document.getElementById('emp-form-role').value.trim(), password = document.getElementById('emp-form-password').value.trim() || '1234', jobdesk = document.getElementById('emp-form-jobdesk').value.split('\n').map(s => s.trim()).filter(Boolean);
         if (id) {
           const emp = appData.employees.find(x => x.id === id);
-          if (emp) { emp.name = name; emp.role = role; emp.label = `${name} – ${role}`; emp.jobdesk = jobdesk; }
+          if (emp) { emp.name = name; emp.role = role; emp.password = password; emp.label = `${name} – ${role}`; emp.jobdesk = jobdesk; }
         } else {
           const nid = 'emp-' + Date.now();
           const tpl = document.getElementById('emp-form-template')?.value || 'default';
-          appData.employees.push({ id: nid, name, role, label: `${name} – ${role}`, jobdesk });
+          appData.employees.push({ id: nid, name, role, password, label: `${name} – ${role}`, jobdesk });
           appData.kpiDefsByEmp[nid] = tpl === 'custom'
             ? [{ key: slugKey('kpi_awal'), label: 'Target Harian', unit: 'kali', target: 1, type: 'number' }]
             : cloneDefs(KPI_TEMPLATE_MAP[tpl] || DEFAULT_KPI_DEFS);
