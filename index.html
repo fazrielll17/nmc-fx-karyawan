@@ -664,8 +664,9 @@
   </div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
     import {
       getFirestore,
       doc,
@@ -673,19 +674,20 @@
       setDoc,
       onSnapshot,
       serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const STORAGE_KEY = 'nmc_fx_employee_mgmt_v6';
     const CEO_PASSWORD = '2026';
 
-    // === KONFIGURASI FIREBASE NMC FX ===
+    // === KONFIGURASI FIREBASE NMC FX (SDK v13.5.1) ===
     const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyCB-R09JX68TdHdpl3QIIVKkG22HUqpsro",
+      apiKey: "AIzaSyCB-RO9JX68TdHdpl3QIiVKkG22HUqpsro",
       authDomain: "web-karyawan-nmc-fx.firebaseapp.com",
       projectId: "web-karyawan-nmc-fx",
       storageBucket: "web-karyawan-nmc-fx.firebasestorage.app",
       messagingSenderId: "506447737907",
-      appId: "1:506447737907:web:a31575bc7a368f28bb1f46"
+      appId: "1:506447737907:web:a31575bc7a368f28bb1f46",
+      measurementId: "G-D8JXHQGY1H"
     };
 
     const FIRESTORE_DOC_PATH = ['nmc_app_state', 'main'];
@@ -702,6 +704,7 @@
 
     let fsDb = null;
     let fsAuth = null;
+    let fsAnalytics = null;
     let isApplyingRemote = false;
     let unsubscribeSnapshot = null;
 
@@ -894,6 +897,13 @@
         const fbApp = initializeApp(FIREBASE_CONFIG);
         fsAuth = getAuth(fbApp);
         fsDb = getFirestore(fbApp);
+        try {
+          if (typeof window !== 'undefined' && location.protocol !== 'file:') {
+            fsAnalytics = getAnalytics(fbApp);
+          }
+        } catch (analyticsErr) {
+          console.warn('Analytics skipped:', analyticsErr?.message || analyticsErr);
+        }
 
         onAuthStateChanged(fsAuth, async (user) => {
           if (!user) {
